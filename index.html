@@ -3,23 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Applikart — Apply to Multiple Jobs at Once</title>
 
-  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
 
   <style>
     /* =========================================
-       RESET
+       1. COLOR PALETTE & DESIGN TOKENS
     ========================================== */
+    :root {
+      --bg-cream: #faf6ef;
+      --bg-warm: #f3ece0;
+      --bg-card: #ffffff;
+      --bg-ink: #14121d;
+      --bg-ink-soft: #1f1c2e;
 
-    * {
+      --text-ink: #14121d;
+      --text-body: #474358;
+      --text-muted: #76718a;
+      --text-on-dark: #f8f6fc;
+      --text-on-dark-muted: #b8b2cc;
+
+      --coral: #ff5a36;
+      --coral-dark: #e04320;
+      --coral-soft: #fff0ec;
+
+      --violet: #6d28d9;
+      --violet-soft: #f3e8ff;
+
+      --teal: #0d9488;
+      --teal-soft: #e6f7f5;
+
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+
+      --border-warm: #e6dfd3;
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+
+      --shadow-card: 0 14px 34px -10px rgba(20, 18, 29, 0.08);
+      --shadow-float: 0 24px 60px -15px rgba(20, 18, 29, 0.16);
+      --shadow-coral: 0 12px 28px -6px rgba(255, 90, 54, 0.42);
+
+      --container: 1200px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================
+       2. RESET & BASE
+    ========================================== */
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -27,13 +72,19 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      color: #101828;
-      background: #ffffff;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      color: var(--text-ink);
+      background: var(--bg-cream);
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .brand-serif {
+      font-family: "Fraunces", Georgia, serif;
     }
 
     a {
@@ -45,105 +96,76 @@
       font-family: inherit;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    /* =========================================
-       VARIABLES
-    ========================================== */
-
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-
-      --text: #101828;
-      --muted: #667085;
-
-      --border: #e4e7ec;
-      --soft: #f8fafc;
-
-      --success: #16a34a;
-
-      --radius: 18px;
-
-      --container: 1180px;
-    }
-
-    /* =========================================
-       GLOBAL
-    ========================================== */
-
     .container {
-      width: min(100% - 40px, var(--container));
+      width: min(100% - 48px, var(--container));
       margin: 0 auto;
     }
 
+    /* =========================================
+       3. BUTTONS
+    ========================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-
-      border: none;
-      border-radius: 10px;
-
-      padding: 12px 19px;
-
+      gap: 10px;
+      border-radius: 14px;
+      padding: 14px 24px;
       font-size: 14px;
       font-weight: 700;
-
       cursor: pointer;
-
-      transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.2s ease;
+      transition: all 0.28s var(--ease);
+      border: 1.5px solid transparent;
     }
 
-    .btn-primary {
+    .btn svg {
+      transition: transform 0.28s var(--ease);
+    }
+
+    .btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral) 0%, #ff7b47 100%);
       color: #ffffff;
-      background: var(--primary);
+      box-shadow: var(--shadow-coral);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
+    .btn-coral:hover {
+      background: linear-gradient(135deg, var(--coral-dark) 0%, var(--coral) 100%);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
     }
 
-    .btn-outline {
+    .btn-warm {
       background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-ink);
+      border-color: var(--border-warm);
+      box-shadow: 0 4px 14px rgba(20, 18, 29, 0.05);
     }
 
-    .btn-outline:hover {
-      background: #f9fafb;
+    .btn-warm:hover {
+      background: var(--bg-warm);
+      border-color: #d4cab9;
+      transform: translateY(-2px);
     }
 
     /* =========================================
-       NAVBAR
+       4. NAVBAR
     ========================================== */
-
     .navbar {
-      height: 76px;
-
+      height: 80px;
       position: sticky;
       top: 0;
       z-index: 1000;
-
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(15px);
-
-      border-bottom: 1px solid rgba(228, 231, 236, 0.8);
+      background: rgba(250, 246, 239, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-warm);
     }
 
     .nav-inner {
       height: 100%;
-
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -152,1101 +174,933 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
-
-      font-size: 20px;
+      gap: 12px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.03em;
     }
 
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-
+    .logo-mark {
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
-
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--violet) 100%);
       color: #ffffff;
-      background: var(--primary);
-
-      border-radius: 10px;
+      box-shadow: 0 8px 20px -4px rgba(109, 40, 217, 0.35);
     }
 
-    .logo-icon svg {
-      width: 20px;
-      height: 20px;
+    .logo-mark svg {
+      width: 22px;
+      height: 22px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
-
+      gap: 36px;
       list-style: none;
     }
 
     .nav-links a {
-      color: #475467;
-
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-
+      color: var(--text-body);
+      padding: 6px 2px;
+      position: relative;
       transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: var(--coral);
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--coral);
+      transition: width 0.25s var(--ease);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     /* =========================================
-       HERO
+       5. HERO SECTION (WARM CREAM + MULTI-COLOR BLOBS)
     ========================================== */
-
     .hero {
       position: relative;
       overflow: hidden;
-
-      padding: 92px 0 100px;
-
+      padding: 84px 0 108px;
       background:
-        radial-gradient(
-          circle at 85% 20%,
-          rgba(219, 234, 254, 0.8),
-          transparent 28%
-        ),
-        radial-gradient(
-          circle at 10% 80%,
-          rgba(239, 246, 255, 0.9),
-          transparent 28%
-        ),
-        #ffffff;
+        radial-gradient(circle at 84% 18%, rgba(255, 90, 54, 0.14), transparent 36%),
+        radial-gradient(circle at 72% 78%, rgba(109, 40, 217, 0.12), transparent 38%),
+        radial-gradient(circle at 12% 24%, rgba(13, 148, 136, 0.11), transparent 34%),
+        var(--bg-cream);
     }
 
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1fr 0.9fr;
-
+      grid-template-columns: 1.06fr 0.94fr;
       align-items: center;
-
-      gap: 70px;
+      gap: 60px;
     }
 
-    .hero-content {
-      max-width: 650px;
-    }
-
-    .hero-label {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-
-      padding: 7px 12px;
-
-      color: var(--primary);
-      background: var(--primary-light);
-
+      gap: 9px;
+      padding: 7px 15px;
       border-radius: 999px;
-
-      font-size: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 4px 14px rgba(20, 18, 29, 0.04);
+      font-size: 12.5px;
       font-weight: 700;
-
-      margin-bottom: 22px;
+      color: var(--violet);
+      margin-bottom: 24px;
     }
 
-    .hero-label svg {
-      width: 15px;
-      height: 15px;
+    .hero-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--coral);
     }
 
     .hero h1 {
       font-size: clamp(42px, 5vw, 66px);
-
-      line-height: 1.06;
-
-      letter-spacing: -3px;
-
-      margin-bottom: 24px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      color: var(--text-ink);
     }
 
-    .hero h1 span {
-      color: var(--primary);
+    .hero h1 .accent-word {
+      background: linear-gradient(120deg, var(--coral) 0%, var(--violet) 60%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
     }
 
-    .hero-description {
-      max-width: 570px;
-
-      color: var(--muted);
-
+    .hero-desc {
+      max-width: 540px;
       font-size: 17px;
-
       line-height: 1.75;
-
-      margin-bottom: 31px;
+      color: var(--text-body);
+      margin-bottom: 34px;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-
-      margin-bottom: 23px;
+      gap: 14px;
+      margin-bottom: 26px;
     }
 
     .hero-actions .btn {
-      padding: 14px 21px;
+      padding: 15px 26px;
+      font-size: 15px;
     }
 
-    .hero-note {
+    .hero-perks {
       display: flex;
-      align-items: center;
-      gap: 8px;
-
-      color: var(--muted);
-
-      font-size: 12px;
-    }
-
-    .hero-note svg {
-      color: var(--success);
-      width: 16px;
-      height: 16px;
-    }
-
-    /* =========================================
-       HERO VISUAL
-    ========================================== */
-
-    .hero-visual {
-      min-height: 500px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      position: relative;
-    }
-
-    .search-dashboard {
-      width: 100%;
-      max-width: 490px;
-
-      padding: 22px;
-
-      background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: 22px;
-
-      box-shadow:
-        0 25px 70px rgba(16, 24, 40, 0.12);
-
-      position: relative;
-      z-index: 2;
-    }
-
-    .dashboard-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      margin-bottom: 18px;
-    }
-
-    .dashboard-title {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .dashboard-status {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-
-      color: var(--success);
-
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-
-      border-radius: 50%;
-
-      background: #22c55e;
-    }
-
-    /* Search box */
-
-    .demo-search {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-
-      padding: 12px 13px;
-
-      background: #f8fafc;
-
-      border: 1px solid var(--border);
-
-      border-radius: 11px;
-
-      margin-bottom: 14px;
-    }
-
-    .demo-search svg {
-      width: 17px;
-      height: 17px;
-
-      color: #98a2b3;
-    }
-
-    .demo-search span {
-      font-size: 12px;
-      color: #344054;
-      font-weight: 600;
-    }
-
-    .demo-search .search-location {
-      margin-left: auto;
-
-      color: #98a2b3;
-
-      font-weight: 500;
-    }
-
-    /* Results */
-
-    .results-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      padding: 4px 2px 14px;
-    }
-
-    .results-header strong {
+      flex-wrap: wrap;
+      gap: 18px;
       font-size: 13px;
+      font-weight: 600;
+      color: var(--text-body);
     }
 
-    .results-header span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .demo-job {
-      display: flex;
+    .perk-item {
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
-
-      padding: 12px;
-
-      border: 1px solid var(--border);
-
-      border-radius: 12px;
-
-      margin-bottom: 9px;
+      gap: 7px;
     }
 
-    .company-logo {
-      width: 38px;
-      height: 38px;
-
-      display: grid;
-      place-items: center;
-
-      flex-shrink: 0;
-
-      background: #f2f4f7;
-
-      border-radius: 9px;
-
-      font-size: 11px;
-      font-weight: 800;
-
-      color: #344054;
-    }
-
-    .demo-job-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .demo-job-info strong {
-      display: block;
-
-      font-size: 11px;
-
-      margin-bottom: 2px;
-    }
-
-    .demo-job-info span {
-      display: block;
-
-      color: var(--muted);
-
-      font-size: 9px;
-    }
-
-    .job-check {
-      width: 22px;
-      height: 22px;
-
-      display: grid;
-      place-items: center;
-
-      color: #ffffff;
-
-      background: var(--primary);
-
+    .perk-dot {
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--teal-soft);
+      color: var(--teal);
     }
 
-    .job-check svg {
+    .perk-dot svg {
       width: 12px;
       height: 12px;
     }
 
-    /* Apply all */
+    /* =========================================
+       6. HERO PRODUCT MOCKUP & FLOATING CARDS
+    ========================================== */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
 
-    .apply-all-box {
-      margin-top: 15px;
+    .dashboard-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow-float);
+      position: relative;
+      z-index: 2;
+    }
 
-      padding: 14px;
-
-      border-radius: 12px;
-
-      background: var(--primary-light);
-
+    .dash-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .apply-all-info strong {
-      display: block;
-
-      color: #1e3a8a;
-
-      font-size: 12px;
+    .dash-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-ink);
     }
 
-    .apply-all-info span {
-      display: block;
-
-      color: #64748b;
-
-      font-size: 9px;
-    }
-
-    .apply-all-button {
+    .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-
-      padding: 9px 12px;
-
-      color: #ffffff;
-      background: var(--primary);
-
-      border: none;
-      border-radius: 8px;
-
-      font-size: 10px;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 11px;
       font-weight: 700;
     }
 
-    .apply-all-button svg {
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.2);
+    }
+
+    .search-bar-mock {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      margin-bottom: 18px;
+    }
+
+    .search-bar-mock svg {
+      width: 18px;
+      height: 18px;
+      color: var(--coral);
+      flex-shrink: 0;
+    }
+
+    .search-query {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .search-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+
+    .results-meta strong {
+      color: var(--text-ink);
+      font-weight: 800;
+    }
+
+    .results-meta span {
+      color: var(--text-muted);
+    }
+
+    .batch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--bg-ink);
+      color: #ffffff;
+    }
+
+    .batch-bar strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .batch-bar span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .batch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: var(--coral);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .batch-btn:hover {
+      background: #ff7354;
+      transform: translateY(-1px);
+    }
+
+    .batch-btn svg {
       width: 13px;
       height: 13px;
     }
 
-    /* Floating cards */
-
-    .floating-card {
+    /* Floating Stat & Resume Pills */
+    .float-card {
       position: absolute;
-
-      background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: 13px;
-
-      box-shadow:
-        0 18px 45px rgba(16, 24, 40, 0.12);
-
       z-index: 3;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      box-shadow: var(--shadow-float);
+      animation: bob 5.5s ease-in-out infinite;
     }
 
-    .jobs-found {
-      right: -24px;
-      top: 58px;
-
-      padding: 13px 16px;
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
     }
 
-    .jobs-found span {
+    .float-matches {
+      right: -20px;
+      top: 12px;
+      padding: 14px 18px;
+    }
+
+    .float-matches span {
       display: block;
-
-      color: var(--muted);
-
-      font-size: 9px;
-
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
       margin-bottom: 2px;
     }
 
-    .jobs-found strong {
-      display: block;
-
-      color: var(--primary);
-
-      font-size: 21px;
+    .float-matches strong {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--coral);
     }
 
-    .resume-uploaded {
-      left: -32px;
-      bottom: 52px;
-
-      padding: 12px 14px;
-
+    .float-cv {
+      left: -26px;
+      bottom: 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 11px;
+      animation-delay: -2.7s;
     }
 
-    .resume-icon {
-      width: 33px;
-      height: 33px;
-
+    .cv-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--violet-soft);
+      color: var(--violet);
       display: grid;
       place-items: center;
-
-      color: var(--primary);
-
-      background: var(--primary-light);
-
-      border-radius: 9px;
     }
 
-    .resume-icon svg {
-      width: 17px;
-      height: 17px;
+    .cv-badge svg {
+      width: 19px;
+      height: 19px;
     }
 
-    .resume-uploaded strong {
+    .float-cv strong {
       display: block;
-
-      font-size: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
-    .resume-uploaded span {
+    .float-cv span {
       display: block;
-
-      color: var(--muted);
-
-      font-size: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
     /* =========================================
-       TRUST
+       7. JOB BOARDS STRIP (DEEP INDIGO-INK BAND)
     ========================================== */
-
-    .trust {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-
-      padding: 25px 0;
-
-      background: #ffffff;
+    .boards-strip {
+      background: var(--bg-ink);
+      color: var(--text-on-dark);
+      padding: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .trust-inner {
+    .boards-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      gap: 25px;
+      gap: 24px;
     }
 
-    .trust-text {
-      color: var(--muted);
-
-      font-size: 11px;
+    .boards-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-on-dark-muted);
+      letter-spacing: 0.02em;
     }
 
-    .trust-companies {
+    .boards-list {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
 
-      gap: 35px;
-
-      color: #98a2b3;
-
+    .board-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
+      color: #ffffff;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .board-item:hover {
+      opacity: 1;
+      color: #ff947a;
+    }
+
+    .boards-more {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-on-dark-muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     /* =========================================
-       SECTION HEADING
+       8. SECTION HEADINGS
     ========================================== */
-
-    section {
-      padding: 100px 0;
+    section.pad-section {
+      padding: 108px 0;
     }
 
-    .section-heading {
-      max-width: 650px;
-
-      margin: 0 auto 55px;
-
+    .sec-head {
+      max-width: 640px;
+      margin: 0 auto 62px;
       text-align: center;
     }
 
-    .section-label {
-      color: var(--primary);
-
+    .sec-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
       font-size: 11px;
-
       font-weight: 800;
-
       text-transform: uppercase;
-
-      letter-spacing: 1.2px;
-
-      margin-bottom: 10px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(30px, 4vw, 42px);
-
-      line-height: 1.15;
-
-      letter-spacing: -1.5px;
-
+      letter-spacing: 0.09em;
       margin-bottom: 14px;
     }
 
-    .section-heading p {
-      color: var(--muted);
+    .tag-coral { background: var(--coral-soft); color: var(--coral-dark); }
+    .tag-violet { background: var(--violet-soft); color: var(--violet); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
 
-      font-size: 14px;
+    .sec-head h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
 
+    .sec-head p {
+      font-size: 16px;
+      color: var(--text-body);
       line-height: 1.7;
     }
 
     /* =========================================
-       HOW IT WORKS
+       9. HOW IT WORKS (WARM SAND TINT)
     ========================================== */
-
-    .how-it-works {
-      background: var(--soft);
+    .how-section {
+      background: var(--bg-warm);
+      border-bottom: 1px solid var(--border-warm);
     }
 
-    .steps {
+    .steps-grid {
       display: grid;
-
       grid-template-columns: repeat(3, 1fr);
-
-      gap: 22px;
+      gap: 26px;
     }
 
-    .step {
+    .step-card {
       background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: var(--radius);
-
-      padding: 29px;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
     }
 
-    .step-icon {
-      width: 47px;
-      height: 47px;
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-float);
+    }
 
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .step-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
       display: grid;
       place-items: center;
-
-      color: var(--primary);
-
-      background: var(--primary-light);
-
-      border-radius: 12px;
-
-      margin-bottom: 21px;
     }
 
-    .step-icon svg {
-      width: 21px;
-      height: 21px;
+    .step-badge svg {
+      width: 24px;
+      height: 24px;
     }
 
-    .step-number {
-      color: #98a2b3;
+    .s1-badge { background: var(--coral-soft); color: var(--coral); }
+    .s2-badge { background: var(--violet-soft); color: var(--violet); }
+    .s3-badge { background: var(--teal-soft); color: var(--teal); }
 
-      font-size: 10px;
+    .step-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .step-card h3 {
+      font-size: 19px;
       font-weight: 800;
-
-      margin-bottom: 7px;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
     }
 
-    .step h3 {
-      font-size: 17px;
-
-      margin-bottom: 8px;
-    }
-
-    .step p {
-      color: var(--muted);
-
-      font-size: 13px;
-
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-body);
       line-height: 1.7;
     }
 
     /* =========================================
-       FEATURES
+       10. FEATURES (CREAM + COLORED ICON TILES)
     ========================================== */
+    .features-section {
+      background: var(--bg-cream);
+    }
 
     .features-grid {
       display: grid;
-
       grid-template-columns: repeat(3, 1fr);
-
-      gap: 20px;
+      gap: 24px;
     }
 
-    .feature {
-      padding: 27px;
-
-      border: 1px solid var(--border);
-
-      border-radius: var(--radius);
-
-      transition: 0.25s ease;
+    .feat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.28s var(--ease), border-color 0.28s ease;
     }
 
-    .feature:hover {
-      transform: translateY(-4px);
-
-      box-shadow:
-        0 15px 35px rgba(16, 24, 40, 0.07);
+    .feat-card:hover {
+      transform: translateY(-5px);
+      border-color: #d4cab9;
     }
 
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-
+    .feat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-
-      color: var(--primary);
-
-      background: var(--primary-light);
-
-      border-radius: 11px;
-
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .feature-icon svg {
-      width: 20px;
-      height: 20px;
+    .feat-icon svg {
+      width: 22px;
+      height: 22px;
     }
 
-    .feature h3 {
-      font-size: 16px;
+    .f-coral { background: var(--coral-soft); color: var(--coral-dark); }
+    .f-violet { background: var(--violet-soft); color: var(--violet); }
+    .f-teal { background: var(--teal-soft); color: var(--teal); }
+    .f-amber { background: var(--amber-soft); color: #b45309; }
+    .f-rose { background: var(--rose-soft); color: var(--rose); }
+    .f-indigo { background: #e0e7ff; color: #4338ca; }
 
-      margin-bottom: 7px;
+    .feat-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 9px;
     }
 
-    .feature p {
-      color: var(--muted);
-
-      font-size: 13px;
-
+    .feat-card p {
+      font-size: 14px;
+      color: var(--text-body);
       line-height: 1.7;
     }
 
     /* =========================================
-       TESTIMONIALS
+       11. TESTIMONIALS (SOFT LAVENDER-MIST BAND)
     ========================================== */
-
-    .testimonials {
-      background: var(--soft);
+    .reviews-section {
+      background: linear-gradient(180deg, #f5f2fb 0%, #eef6f5 100%);
+      border-top: 1px solid #e4dfee;
+      border-bottom: 1px solid #dcebe9;
     }
 
-    .testimonial-grid {
+    .reviews-grid {
       display: grid;
-
       grid-template-columns: repeat(3, 1fr);
-
-      gap: 20px;
+      gap: 24px;
     }
 
-    .testimonial {
+    .review-card {
       background: #ffffff;
+      border: 1px solid rgba(20, 18, 29, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.28s var(--ease);
+    }
 
-      border: 1px solid var(--border);
-
-      border-radius: var(--radius);
-
-      padding: 25px;
+    .review-card:hover {
+      transform: translateY(-4px);
     }
 
     .stars {
       display: flex;
-      gap: 2px;
-
-      color: #f59e0b;
-
+      gap: 3px;
+      color: var(--amber);
       margin-bottom: 16px;
     }
 
     .stars svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       fill: currentColor;
     }
 
-    .testimonial-text {
-      color: #344054;
-
-      font-size: 13px;
-
-      line-height: 1.8;
-
+    .review-quote {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-ink);
       margin-bottom: 22px;
     }
 
-    .person {
+    .reviewer {
       display: flex;
       align-items: center;
-
-      gap: 10px;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #f1eef6;
     }
 
-    .avatar {
-      width: 38px;
-      height: 38px;
-
+    .initials {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-
-      color: var(--primary);
-
-      background: var(--primary-light);
-
-      border-radius: 50%;
-
-      font-size: 10px;
-
+      font-size: 12px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
-    .person strong {
-      display: block;
+    .av-1 { background: var(--coral-soft); color: var(--coral-dark); }
+    .av-2 { background: var(--violet-soft); color: var(--violet); }
+    .av-3 { background: var(--teal-soft); color: var(--teal); }
+    .av-4 { background: var(--amber-soft); color: #b45309; }
+    .av-5 { background: var(--rose-soft); color: var(--rose); }
+    .av-6 { background: #e0e7ff; color: #4338ca; }
 
-      font-size: 11px;
+    .reviewer strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .person span {
+    .reviewer span {
       display: block;
-
-      color: var(--muted);
-
-      font-size: 9px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* =========================================
-       CTA
+       12. CTA BANNER (DARK OBSIDIAN + CORAL/VIOLET GLOW)
     ========================================== */
-
-    .cta-section {
-      padding: 90px 0;
+    .cta-wrap {
+      padding: 88px 0;
+      background: var(--bg-cream);
     }
 
-    .cta {
+    .cta-box {
       position: relative;
-
       overflow: hidden;
-
-      padding: 70px 30px;
-
+      background: var(--bg-ink);
       color: #ffffff;
-
-      background: var(--primary);
-
-      border-radius: 24px;
-
+      border-radius: var(--radius-xl);
+      padding: 80px 36px;
       text-align: center;
+      box-shadow: 0 28px 70px -18px rgba(20, 18, 29, 0.35);
     }
 
-    .cta::before {
+    .cta-box::before {
       content: "";
-
       position: absolute;
-
-      width: 350px;
-      height: 350px;
-
-      border: 1px solid rgba(255, 255, 255, 0.12);
-
+      width: 420px;
+      height: 420px;
       border-radius: 50%;
-
-      top: -190px;
+      background: radial-gradient(circle, rgba(255, 90, 54, 0.38), transparent 70%);
+      top: -150px;
       right: -80px;
+      pointer-events: none;
     }
 
-    .cta::after {
+    .cta-box::after {
       content: "";
-
       position: absolute;
-
-      width: 260px;
-      height: 260px;
-
-      border: 1px solid rgba(255, 255, 255, 0.1);
-
+      width: 380px;
+      height: 380px;
       border-radius: 50%;
-
-      bottom: -160px;
-      left: -70px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.34), transparent 70%);
+      bottom: -150px;
+      left: -80px;
+      pointer-events: none;
     }
 
-    .cta-content {
+    .cta-inner {
       position: relative;
       z-index: 2;
-
-      max-width: 650px;
-
-      margin: auto;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
-    .cta h2 {
-      font-size: clamp(30px, 4vw, 42px);
-
-      line-height: 1.15;
-
-      letter-spacing: -1.3px;
-
-      margin-bottom: 14px;
+    .cta-box h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 800;
+      line-height: 1.14;
+      margin-bottom: 16px;
     }
 
-    .cta p {
-      color: #dbeafe;
-
-      font-size: 14px;
-
-      margin-bottom: 27px;
-    }
-
-    .cta .btn {
-      background: #ffffff;
-      color: var(--primary);
-
-      padding: 14px 22px;
-    }
-
-    .cta .btn:hover {
-      background: #f8fafc;
-
-      transform: translateY(-2px);
+    .cta-box p {
+      font-size: 16px;
+      color: var(--text-on-dark-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
     }
 
     /* =========================================
-       FOOTER
+       13. FOOTER
     ========================================== */
-
     footer {
-      border-top: 1px solid var(--border);
-
-      padding: 60px 0 25px;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border-warm);
+      padding: 70px 0 34px;
     }
 
     .footer-grid {
       display: grid;
-
-      grid-template-columns: 1.5fr repeat(3, 1fr);
-
-      gap: 45px;
-
-      padding-bottom: 50px;
+      grid-template-columns: 1.6fr repeat(3, 1fr);
+      gap: 46px;
+      padding-bottom: 52px;
     }
 
     .footer-brand p {
       max-width: 300px;
-
-      color: var(--muted);
-
-      font-size: 12px;
-
-      line-height: 1.8;
-
-      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-top: 15px;
     }
 
-    .footer-column h4 {
+    .footer-col h4 {
       font-size: 12px;
-
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-ink);
       margin-bottom: 16px;
     }
 
-    .footer-column ul {
+    .footer-col ul {
       list-style: none;
-
       display: grid;
-
-      gap: 10px;
+      gap: 11px;
     }
 
-    .footer-column a {
-      color: var(--muted);
-
-      font-size: 12px;
-
+    .footer-col a {
+      font-size: 13.5px;
+      color: var(--text-body);
       transition: color 0.2s ease;
     }
 
-    .footer-column a:hover {
-      color: var(--primary);
+    .footer-col a:hover {
+      color: var(--coral-dark);
     }
 
     .footer-bottom {
-      border-top: 1px solid var(--border);
-
-      padding-top: 22px;
-
+      border-top: 1px solid var(--border-warm);
+      padding-top: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      color: var(--muted);
-
-      font-size: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
     .socials {
       display: flex;
-
-      gap: 8px;
+      gap: 10px;
     }
 
     .socials a {
-      width: 30px;
-      height: 30px;
-
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
       display: grid;
       place-items: center;
+      color: var(--text-body);
+      transition: all 0.2s ease;
+    }
 
-      border: 1px solid var(--border);
-
-      border-radius: 8px;
-
-      color: #667085;
+    .socials a:hover {
+      color: #ffffff;
+      background: var(--coral);
+      border-color: var(--coral);
+      transform: translateY(-2px);
     }
 
     .socials svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
     }
 
     /* =========================================
-       RESPONSIVE
+       14. RESPONSIVE
     ========================================== */
-
-    @media (max-width: 950px) {
-
+    @media (max-width: 980px) {
       .hero-grid {
         grid-template-columns: 1fr;
-
-        gap: 60px;
+        gap: 58px;
       }
 
       .hero-content {
-        max-width: 720px;
-
-        margin: auto;
-
+        max-width: 680px;
+        margin: 0 auto;
         text-align: center;
       }
 
-      .hero-description {
+      .hero-desc {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-note {
+      .hero-actions,
+      .hero-perks {
         justify-content: center;
       }
 
       .hero-visual {
-        min-height: 450px;
+        min-height: 340px;
       }
 
-      .steps,
-      .features-grid {
+      .steps-grid,
+      .features-grid,
+      .reviews-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .testimonial-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .trust-inner {
+      .boards-inner {
         flex-direction: column;
-
         text-align: center;
       }
     }
 
     @media (max-width: 700px) {
-
       .container {
-        width: min(100% - 28px, var(--container));
-      }
-
-      .navbar {
-        height: 68px;
+        width: min(100% - 32px, var(--container));
       }
 
       .nav-links {
         display: none;
       }
 
-      .nav-actions {
-        display: flex;
-      }
-
-      .nav-actions .btn {
-        padding: 9px 14px;
-
-        font-size: 12px;
-      }
-
       .hero {
-        padding: 65px 0 75px;
-      }
-
-      .hero h1 {
-        letter-spacing: -2px;
-      }
-
-      .hero-description {
-        font-size: 15px;
+        padding: 58px 0 76px;
       }
 
       .hero-actions {
@@ -1257,50 +1111,44 @@
         width: 100%;
       }
 
-      .hero-visual {
-        min-height: 370px;
+      .dashboard-card {
+        padding: 20px;
       }
 
-      .search-dashboard {
-        padding: 15px;
+      .float-matches {
+        right: -8px;
+        top: -22px;
+        transform: scale(0.9);
       }
 
-      .floating-card {
-        transform: scale(0.88);
+      .float-cv {
+        left: -8px;
+        bottom: -22px;
+        transform: scale(0.9);
       }
 
-      .jobs-found {
-        right: -12px;
-        top: 20px;
-      }
-
-      .resume-uploaded {
-        left: -12px;
-        bottom: 20px;
-      }
-
-      .trust-companies {
-        flex-wrap: wrap;
-
+      .boards-list {
         justify-content: center;
-
-        gap: 16px 25px;
+        gap: 14px 22px;
       }
 
-      section {
-        padding: 75px 0;
+      section.pad-section {
+        padding: 78px 0;
       }
 
-      .steps,
+      .steps-grid,
       .features-grid,
-      .testimonial-grid {
+      .reviews-grid {
         grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 56px 24px;
       }
 
       .footer-grid {
         grid-template-columns: 1fr 1fr;
-
-        gap: 35px 25px;
+        gap: 34px 24px;
       }
 
       .footer-brand {
@@ -1309,29 +1157,14 @@
 
       .footer-bottom {
         flex-direction: column;
-
-        gap: 17px;
-
+        gap: 16px;
         text-align: center;
       }
     }
 
-    @media (max-width: 430px) {
-
-      .hero-visual {
-        min-height: 350px;
-      }
-
-      .floating-card {
-        transform: scale(0.78);
-      }
-
-      .jobs-found {
-        right: -20px;
-      }
-
-      .resume-uploaded {
-        left: -20px;
+    @media (max-width: 440px) {
+      .float-card {
+        display: none;
       }
 
       .footer-grid {
@@ -1350,1408 +1183,646 @@
   <!-- =========================================
        NAVBAR
   ========================================== -->
-
   <header class="navbar">
-
     <div class="container nav-inner">
-
       <a href="#" class="logo">
-
-        <span class="logo-icon">
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 4v16"></path>
-            <path d="M5 4h9a4 4 0 0 1 0 8H5"></path>
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="14" height="5" rx="2"></rect>
+            <rect x="7" y="11" width="14" height="5" rx="2" opacity="0.85"></rect>
+            <path d="M5 19h8"></path>
+            <path d="m19 3 .6 1.8L21.4 5.4l-1.8.6L19 7.8l-.6-1.8-1.8-.6 1.8-.6L19 3Z" fill="currentColor" stroke="none"></path>
           </svg>
-
         </span>
-
         Applikart
-
       </a>
 
-
       <nav>
-
         <ul class="nav-links">
-
-          <li>
-            <a href="#how-it-works">How It Works</a>
-          </li>
-
-          <li>
-            <a href="#features">Features</a>
-          </li>
-
-          <li>
-            <a href="#testimonials">Testimonials</a>
-          </li>
-
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
         </ul>
-
       </nav>
 
-
-      <!--
-        There is intentionally no Sign In button
-        because this concept does not require authentication.
-      -->
-
-      <div class="nav-actions">
-
-        <a href="apply.html" class="btn btn-primary">
-
-          Get Started
-
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 12h14"></path>
-            <path d="m13 6 6 6-6 6"></path>
-          </svg>
-
-        </a>
-
-      </div>
-
+      <a href="apply.html" class="btn btn-coral">
+        Get Started
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </a>
     </div>
-
   </header>
-
 
   <main>
 
     <!-- =========================================
          HERO
     ========================================== -->
-
     <section class="hero">
-
       <div class="container hero-grid">
-
         <div class="hero-content">
-
-          <div class="hero-label">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M20 7h-9"></path>
-              <path d="M20 12h-9"></path>
-              <path d="M20 17h-9"></path>
-              <path d="M4 7h.01"></path>
-              <path d="M4 12h.01"></path>
-              <path d="M4 17h.01"></path>
+          <div class="hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="2"></circle>
+              <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
             </svg>
-
-            Apply once. Reach more opportunities.
-
+            Batch Job Applications · Zero Repetition
           </div>
-
 
           <h1>
             Search and apply to multiple jobs
-            <span>at once.</span>
+            <span class="accent-word">at once.</span>
           </h1>
 
-
-          <p class="hero-description">
-            Upload your resume, tell us what job you're looking for,
-            choose your preferences, and discover how many matching
-            opportunities are available — then apply to them all at once.
+          <p class="hero-desc">
+            Upload your resume once, define your target role and filters,
+            see every matching opening across job boards, and submit your
+            applications together in one streamlined flow.
           </p>
 
-
           <div class="hero-actions">
-
-            <a href="apply.html" class="btn btn-primary">
-
+            <a href="apply.html" class="btn btn-coral">
               Start Applying
-
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14"></path>
                 <path d="m13 6 6 6-6 6"></path>
               </svg>
-
             </a>
-
-
-            <a href="#how-it-works" class="btn btn-outline">
-
-              How It Works
-
+            <a href="#how-it-works" class="btn btn-warm">
+              See How It Works
             </a>
-
           </div>
 
-
-          <div class="hero-note">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-
-            Upload once. Search once. Apply to multiple jobs.
-
+          <div class="hero-perks">
+            <span class="perk-item">
+              <span class="perk-dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </span>
+              Upload resume once
+            </span>
+            <span class="perk-item">
+              <span class="perk-dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </span>
+              Instant match counts
+            </span>
+            <span class="perk-item">
+              <span class="perk-dot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </span>
+              Bulk submit ready
+            </span>
           </div>
-
         </div>
-
 
         <!-- =====================================
              HERO PRODUCT PREVIEW
         ====================================== -->
-
         <div class="hero-visual">
-
-          <div class="search-dashboard">
-
-            <div class="dashboard-top">
-
-              <span class="dashboard-title">
-                Find your next job
+          <div class="dashboard-card">
+            <div class="dash-header">
+              <span class="dash-title">Batch Match Queue</span>
+              <span class="live-badge">
+                <span class="live-dot"></span>
+                Live Index
               </span>
-
-              <span class="dashboard-status">
-
-                <span class="status-dot"></span>
-
-                Ready to search
-
-              </span>
-
             </div>
 
-
-            <!-- Search -->
-
-            <div class="demo-search">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+            <div class="search-bar-mock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-4-4"></path>
+                <path d="m21 21-4.35-4.35"></path>
               </svg>
-
-              <span>Graphic Designer</span>
-
-              <span class="search-location">
-                Remote
-              </span>
-
+              <span class="search-query">Graphic Designer</span>
+              <span class="search-tag">Remote</span>
             </div>
 
-
-            <!-- Results -->
-
-            <div class="results-header">
-
-              <strong>
-                68,793 jobs found
-              </strong>
-
-              <span>
-                Matching your search
-              </span>
-
+            <div class="results-meta">
+              <strong>68,793 jobs found</strong>
+              <span>Ready for batch apply</span>
             </div>
 
-
-            <!-- <div class="demo-job">
-
-              <div class="company-logo">
-                TN
+            <div class="batch-bar">
+              <div>
+                <strong>68,793 matching openings</strong>
+                <span>Using resume.pdf across matching roles</span>
               </div>
-
-              <div class="demo-job-info">
-
-                <strong>
-                  Frontend Developer
-                </strong>
-
-                <span>
-                  TechNova · Remote
-                </span>
-
-              </div>
-
-              <div class="job-check">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m5 12 4 4L19 6"></path>
-                </svg>
-
-              </div>
-
-            </div>
-
-
-            <div class="demo-job">
-
-              <div class="company-logo">
-                FS
-              </div>
-
-              <div class="demo-job-info">
-
-                <strong>
-                  Frontend Engineer
-                </strong>
-
-                <span>
-                  FinStack · Remote
-                </span>
-
-              </div>
-
-              <div class="job-check">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m5 12 4 4L19 6"></path>
-                </svg>
-
-              </div>
-
-            </div>
-
-
-            <div class="demo-job">
-
-              <div class="company-logo">
-                DC
-              </div>
-
-              <div class="demo-job-info">
-
-                <strong>
-                  React Developer
-                </strong>
-
-                <span>
-                  DevCore · Remote
-                </span>
-
-              </div>
-
-              <div class="job-check">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m5 12 4 4L19 6"></path>
-                </svg>
-
-              </div>
-
-            </div>
-
-
-            <div class="demo-job">
-
-              <div class="company-logo">
-                NX
-              </div>
-
-              <div class="demo-job-info">
-
-                <strong>
-                  UI Developer
-                </strong>
-
-                <span>
-                  NextLabs · Remote
-                </span>
-
-              </div>
-
-              <div class="job-check">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m5 12 4 4L19 6"></path>
-                </svg>
-
-              </div>
-
-            </div> -->
-
-
-            <!-- Apply All -->
-
-            <div class="apply-all-box">
-
-              <div class="apply-all-info">
-
-                <strong>
-                  68,793 matching jobs
-                </strong>
-
-                <span>
-                  Your uploaded resume will be used
-                </span>
-
-              </div>
-
-              <button class="apply-all-button">
-
-                Apply to All
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+              <a href="apply.html" class="batch-btn">
+                Apply All
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
-
-              </button>
-
+              </a>
             </div>
-
           </div>
 
-
-          <!-- Jobs found -->
-
-          <div class="floating-card jobs-found">
-
-            <span>
-              Matching jobs
-            </span>
-
-            <strong>
-              68,793
-            </strong>
-
+          <!-- Floating Match Counter -->
+          <div class="float-card float-matches">
+            <span>Matching roles</span>
+            <strong>68,793</strong>
           </div>
 
-
-          <!-- Resume -->
-
-          <div class="floating-card resume-uploaded">
-
-            <div class="resume-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 2v6h6"></path>
-                <path d="M8 13h8"></path>
-                <path d="M8 17h5"></path>
+          <!-- Floating Resume Card -->
+          <div class="float-card float-cv">
+            <div class="cv-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                <path d="m9 15 2 2 4-4"></path>
               </svg>
-
             </div>
-
             <div>
-
-              <strong>
-                Resume uploaded
-              </strong>
-
-              <span>
-                resume.pdf
-              </span>
-
+              <strong>resume.pdf</strong>
+              <span>Attached &amp; verified</span>
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
 
-
     <!-- =========================================
-         TRUST
+         JOB BOARDS STRIP (DARK BAND)
     ========================================== -->
-
-    <section class="trust">
-
-      <div class="container trust-inner">
-
-        <span class="trust-text">
-          Search across job sites like
-        </span>
-
-        <div class="trust-companies">
-
-          <span>LinkedIn</span>
-          <span>Indeed</span>
-          <span>Glassdoor</span>
-          <span>SimplyHired</span>
-
+    <div class="boards-strip">
+      <div class="container boards-inner">
+        <span class="boards-label">Aggregating listings across major platforms</span>
+        <div class="boards-list">
+          <span class="board-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            LinkedIn
+          </span>
+          <span class="board-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+            Indeed
+          </span>
+          <span class="board-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path></svg>
+            Glassdoor
+          </span>
+          <span class="board-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16"></path><path d="M12 4v16"></path></svg>
+            SimplyHired
+          </span>
+          <span class="boards-more">&amp; more</span>
         </div>
-
       </div>
-
-    </section>
-
+    </div>
 
     <!-- =========================================
-         HOW IT WORKS
+         HOW IT WORKS (WARM SAND BAND)
     ========================================== -->
-
-    <section class="how-it-works" id="how-it-works">
-
+    <section class="pad-section how-section" id="how-it-works">
       <div class="container">
-
-        <div class="section-heading">
-
-          <div class="section-label">
-            How it works
-          </div>
-
-          <h2>
-            One simple process for multiple applications
-          </h2>
-
+        <div class="sec-head">
+          <span class="sec-tag tag-coral">How It Works</span>
+          <h2>Three steps instead of three hundred forms</h2>
           <p>
-            Stop repeating the same application process for every
-            job. Search for what you want and apply to the matching
-            opportunities together.
+            Skip filling out repetitive fields for every posting. Set your
+            resume and search criteria once, then apply together.
           </p>
-
         </div>
 
-
-        <div class="steps">
-
-          <!-- Step 1 -->
-
-          <div class="step">
-
-            <div class="step-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 2v6h6"></path>
-                <path d="M8 13h8"></path>
-                <path d="M8 17h5"></path>
-              </svg>
-
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-badge s1-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <span class="step-num">STEP 01</span>
             </div>
-
-            <div class="step-number">
-              STEP 01
-            </div>
-
-            <h3>
-              Upload your resume
-            </h3>
-
+            <h3>Upload your resume</h3>
             <p>
-              Add your resume once. This is the resume we'll
-              use when submitting your applications.
+              Drop in your resume once. It stays ready to power your
+              applications across every matching opportunity you select.
             </p>
-
           </div>
 
-
-          <!-- Step 2 -->
-
-          <div class="step">
-
-            <div class="step-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-4-4"></path>
-              </svg>
-
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-badge s2-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <line x1="4" y1="18" x2="14" y2="18"></line>
+                  <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+                  <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+                  <circle cx="19" cy="18" r="2.5"></circle>
+                </svg>
+              </div>
+              <span class="step-num">STEP 02</span>
             </div>
-
-            <div class="step-number">
-              STEP 02
-            </div>
-
-            <h3>
-              Search for jobs
-            </h3>
-
+            <h3>Search with preferences</h3>
             <p>
-              Enter the job title you want and choose filters
-              such as location and job type.
+              Enter your desired job title and filter by remote or
+              on-site location, experience level, and role type.
             </p>
-
           </div>
 
-
-          <!-- Step 3 -->
-
-          <div class="step">
-
-            <div class="step-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M22 2 11 13"></path>
-                <path d="m22 2-7 20-4-9-9-4Z"></path>
-              </svg>
-
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-badge s3-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                </svg>
+              </div>
+              <span class="step-num">STEP 03</span>
             </div>
-
-            <div class="step-number">
-              STEP 03
-            </div>
-
-            <h3>
-              Apply to them all
-            </h3>
-
+            <h3>Apply to them all</h3>
             <p>
-              See exactly how many jobs match your search and
-              apply to all of them using your uploaded resume.
+              Check the live count of matching roles and submit your
+              applications together with a single action.
             </p>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
 
-
     <!-- =========================================
-         FEATURES
+         FEATURES (CREAM BAND)
     ========================================== -->
-
-    <section id="features">
-
+    <section class="pad-section features-section" id="features">
       <div class="container">
-
-        <div class="section-heading">
-
-          <div class="section-label">
-            Features
-          </div>
-
-          <h2>
-            Built around one simple idea
-          </h2>
-
+        <div class="sec-head">
+          <span class="sec-tag tag-violet">Features</span>
+          <h2>Built around one simple idea</h2>
           <p>
-            Make searching for multiple opportunities and
-            applying to them much less repetitive.
+            Every tool is designed to remove busywork when you are
+            targeting a broad set of matching roles.
           </p>
-
         </div>
-
 
         <div class="features-grid">
-
-          <!-- Feature 1 -->
-
-          <div class="feature">
-
-            <div class="feature-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+          <div class="feat-card">
+            <div class="feat-icon f-coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-4-4"></path>
+                <path d="m21 21-4.35-4.35"></path>
+                <path d="M11 8v6"></path>
+                <path d="M8 11h6"></path>
               </svg>
-
             </div>
-
-            <h3>
-              Smart Job Search
-            </h3>
-
+            <h3>Smart Job Search</h3>
             <p>
-              Search by the exact job title you're interested
-              in and narrow your results using useful filters.
+              Search by exact job title and narrow down results with
+              practical filters before launching your batch.
             </p>
-
           </div>
 
-
-          <!-- Feature 2 -->
-
-          <div class="feature">
-
-            <div class="feature-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+          <div class="feat-card">
+            <div class="feat-icon f-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 2v6h6"></path>
-                <path d="M8 13h8"></path>
-                <path d="M8 17h5"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="9" y1="13" x2="15" y2="13"></line>
+                <line x1="9" y1="17" x2="13" y2="17"></line>
               </svg>
-
             </div>
-
-            <h3>
-              Upload Once
-            </h3>
-
+            <h3>Upload Once</h3>
             <p>
-              Upload your resume once and use it across all
-              the matching jobs from your search.
+              Upload your resume a single time and reuse it across
+              every matching job in your current search.
             </p>
-
           </div>
 
-
-          <!-- Feature 3 -->
-
-          <div class="feature">
-
-            <div class="feature-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M8 6h13"></path>
-                <path d="M8 12h13"></path>
-                <path d="M8 18h13"></path>
-                <path d="M3 6h.01"></path>
-                <path d="M3 12h.01"></path>
-                <path d="M3 18h.01"></path>
+          <div class="feat-card">
+            <div class="feat-icon f-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
               </svg>
-
             </div>
-
-            <h3>
-              See Your Results
-            </h3>
-
+            <h3>See Your Results</h3>
             <p>
-              Know exactly how many opportunities match your
-              search before you decide to apply.
+              View the exact volume of matching openings up front so
+              you know what is waiting before you apply.
             </p>
-
           </div>
 
-
-          <!-- Feature 4 -->
-
-          <div class="feature">
-
-            <div class="feature-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M20 7h-9"></path>
-                <path d="M20 12h-9"></path>
-                <path d="M20 17h-9"></path>
-                <path d="M4 7h.01"></path>
-                <path d="M4 12h.01"></path>
-                <path d="M4 17h.01"></path>
+          <div class="feat-card">
+            <div class="feat-icon f-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
               </svg>
-
             </div>
-
-            <h3>
-              Useful Filters
-            </h3>
-
+            <h3>Useful Filters</h3>
             <p>
-              Filter opportunities by location, job type,
-              experience level and other preferences.
+              Dial in location, work format, experience level, and
+              preferences to keep matches relevant.
             </p>
-
           </div>
 
-
-          <!-- Feature 5 -->
-
-          <div class="feature">
-
-            <div class="feature-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M22 2 11 13"></path>
-                <path d="m22 2-7 20-4-9-9-4Z"></path>
+          <div class="feat-card">
+            <div class="feat-icon f-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="16" height="12" rx="2"></rect>
+                <path d="M22 8v8"></path>
+                <path d="m8 12 2 2 4-4"></path>
               </svg>
-
             </div>
-
-            <h3>
-              Apply to All
-            </h3>
-
+            <h3>Apply to All</h3>
             <p>
-              Instead of opening every job individually,
-              submit your application to the matching jobs together.
+              Submit across matching roles together instead of
+              opening dozens of individual tabs one by one.
             </p>
-
           </div>
 
-
-          <!-- Feature 6 -->
-
-          <div class="feature">
-
-            <div class="feature-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 2v20"></path>
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          <div class="feat-card">
+            <div class="feat-icon f-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
               </svg>
-
             </div>
-
-            <h3>
-              Save Time
-            </h3>
-
+            <h3>Save Hours</h3>
             <p>
-              Reduce the repetitive work involved in applying
-              to several similar job opportunities.
+              Cut out repetitive manual steps and spend your energy
+              preparing for interviews instead.
             </p>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
 
-
     <!-- =========================================
-         TESTIMONIALS
+         TESTIMONIALS (SOFT LAVENDER-MINT BAND)
     ========================================== -->
-
-    <section class="testimonials" id="testimonials">
-
+    <section class="pad-section reviews-section" id="testimonials">
       <div class="container">
-
-        <div class="section-heading">
-
-          <div class="section-label">
-            Testimonials
-          </div>
-
-          <h2>
-            Built for people who want to apply faster
-          </h2>
-
+        <div class="sec-head">
+          <span class="sec-tag tag-teal">Testimonials</span>
+          <h2>Built for people who want to apply faster</h2>
           <p>
-            Sample testimonials for the website prototype.
+            Sample stories from job seekers streamlining high-volume applications.
           </p>
-
         </div>
 
-
-        <div class="testimonial-grid">
-
-          <!-- 1 -->
-
-          <div class="testimonial">
-
-            <div class="stars">
-
-              <svg viewBox="0 0 24 24">
-                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path>
-              </svg>
-
-              <svg viewBox="0 0 24 24">
-                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path>
-              </svg>
-
-              <svg viewBox="0 0 24 24">
-                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path>
-              </svg>
-
-              <svg viewBox="0 0 24 24">
-                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path>
-              </svg>
-
-              <svg viewBox="0 0 24 24">
-                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path>
-              </svg>
-
-            </div>
-
-            <p class="testimonial-text">
-              "Instead of repeating the same application process
-              over and over, I can search once and apply to all
-              the matching opportunities."
-            </p>
-
-            <div class="person">
-
-              <div class="avatar">
-                JD
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
               </div>
-
+              <p class="review-quote">
+                "Instead of repeating the same application process
+                over and over, I can search once and apply to all
+                the matching opportunities."
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="initials av-1">JD</div>
               <div>
                 <strong>James Davis</strong>
                 <span>Frontend Developer</span>
               </div>
-
             </div>
-
           </div>
 
-
-          <!-- 2 -->
-
-          <div class="testimonial">
-
-            <div class="stars">
-
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-
-            </div>
-
-            <p class="testimonial-text">
-              "The number of matching jobs is shown before I
-              apply, which makes it much easier to decide when
-              a search is worth pursuing."
-            </p>
-
-            <div class="person">
-
-              <div class="avatar">
-                AM
+          <div class="review-card">
+            <div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
               </div>
-
+              <p class="review-quote">
+                "The number of matching jobs is shown before I
+                apply, which makes it much easier to decide when
+                a search is worth pursuing."
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="initials av-2">AM</div>
               <div>
                 <strong>Amara Mike</strong>
                 <span>Digital Marketer</span>
               </div>
-
             </div>
-
           </div>
 
-
-          <!-- 3 -->
-
-          <div class="testimonial">
-
-            <div class="stars">
-
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-
-            </div>
-
-            <p class="testimonial-text">
-              "I like that I don't have to choose jobs one by one.
-              I can define what I'm looking for and apply to the
-              matching jobs together."
-            </p>
-
-            <div class="person">
-
-              <div class="avatar">
-                RK
+          <div class="review-card">
+            <div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
               </div>
-
+              <p class="review-quote">
+                "I like that I don't have to choose jobs one by one.
+                I can define what I'm looking for and apply to the
+                matching jobs together."
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="initials av-3">RK</div>
               <div>
                 <strong>Ryan King</strong>
                 <span>Software Engineer</span>
               </div>
-
             </div>
-
           </div>
 
-
-          <!-- 4 -->
-
-          <div class="testimonial">
-
-            <div class="stars">
-
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-
-            </div>
-
-            <p class="testimonial-text">
-              "The whole idea is straightforward. Tell it what
-              kind of job you're looking for, see the opportunities
-              available, and apply."
-            </p>
-
-            <div class="person">
-
-              <div class="avatar">
-                SO
+          <div class="review-card">
+            <div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
               </div>
-
+              <p class="review-quote">
+                "The whole idea is straightforward. Tell it what
+                kind of job you're looking for, see the opportunities
+                available, and apply."
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="initials av-4">SO</div>
               <div>
                 <strong>Sarah Okafor</strong>
                 <span>Product Designer</span>
               </div>
-
             </div>
-
           </div>
 
-
-          <!-- 5 -->
-
-          <div class="testimonial">
-
-            <div class="stars">
-
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-
-            </div>
-
-            <p class="testimonial-text">
-              "Uploading my resume once and using it for multiple
-              applications makes the process feel much less
-              repetitive."
-            </p>
-
-            <div class="person">
-
-              <div class="avatar">
-                DO
+          <div class="review-card">
+            <div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
               </div>
-
+              <p class="review-quote">
+                "Uploading my resume once and using it for multiple
+                applications makes the process feel much less
+                repetitive."
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="initials av-5">DO</div>
               <div>
                 <strong>Daniel Obi</strong>
                 <span>Data Analyst</span>
               </div>
-
             </div>
-
           </div>
 
-
-          <!-- 6 -->
-
-          <div class="testimonial">
-
-            <div class="stars">
-
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-              <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
-
-            </div>
-
-            <p class="testimonial-text">
-              "It gives me a clear idea of how many jobs match
-              what I'm searching for before I submit anything.
-              That's exactly what I wanted."
-            </p>
-
-            <div class="person">
-
-              <div class="avatar">
-                EN
+          <div class="review-card">
+            <div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
+                <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2Z"></path></svg>
               </div>
-
+              <p class="review-quote">
+                "It gives me a clear idea of how many jobs match
+                what I'm searching for before I submit anything.
+                That's exactly what I wanted."
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="initials av-6">EN</div>
               <div>
                 <strong>Emily Nelson</strong>
                 <span>Content Specialist</span>
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
 
-
     <!-- =========================================
-         CTA
+         CTA BANNER (DARK INK + CORAL/VIOLET GLOW)
     ========================================== -->
-
-    <section class="cta-section">
-
+    <div class="cta-wrap">
       <div class="container">
-
-        <div class="cta">
-
-          <div class="cta-content">
-
-            <h2>
-              Your next job search can start with one click.
-            </h2>
-
+        <div class="cta-box">
+          <div class="cta-inner">
+            <h2>Your next job search can start with one click.</h2>
             <p>
               Upload your resume, tell us what you're looking for,
               and apply to multiple matching jobs at once.
             </p>
-
-            <a href="apply.html" class="btn">
-
+            <a href="apply.html" class="btn btn-coral">
               Get Started
-
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14"></path>
                 <path d="m13 6 6 6-6 6"></path>
               </svg>
-
             </a>
-
           </div>
-
         </div>
-
       </div>
-
-    </section>
+    </div>
 
   </main>
-
 
   <!-- =========================================
        FOOTER
   ========================================== -->
-
   <footer>
-
     <div class="container">
-
       <div class="footer-grid">
-
         <div class="footer-brand">
-
           <a href="#" class="logo">
-
-            <span class="logo-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M5 4v16"></path>
-                <path d="M5 4h9a4 4 0 0 1 0 8H5"></path>
+            <span class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="14" height="5" rx="2"></rect>
+                <rect x="7" y="11" width="14" height="5" rx="2" opacity="0.85"></rect>
+                <path d="M5 19h8"></path>
+                <path d="m19 3 .6 1.8L21.4 5.4l-1.8.6L19 7.8l-.6-1.8-1.8-.6 1.8-.6L19 3Z" fill="currentColor" stroke="none"></path>
               </svg>
-
             </span>
-
             Applikart
-
           </a>
-
           <p>
             Search for the jobs you want and apply to multiple
             matching opportunities using your resume.
           </p>
-
         </div>
 
-
-        <div class="footer-column">
-
+        <div class="footer-col">
           <h4>Product</h4>
-
           <ul>
-
-            <li>
-              <a href="#how-it-works">
-                How It Works
-              </a>
-            </li>
-
-            <li>
-              <a href="#features">
-                Features
-              </a>
-            </li>
-
-            <li>
-              <a href="apply.html">
-                Apply Now
-              </a>
-            </li>
-
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="apply.html">Apply Now</a></li>
           </ul>
-
         </div>
 
-
-        <div class="footer-column">
-
+        <div class="footer-col">
           <h4>Company</h4>
-
           <ul>
-
-            <li>
-              <a href="#">
-                About
-              </a>
-            </li>
-
-            <li>
-              <a href="#">
-                Contact
-              </a>
-            </li>
-
-            <li>
-              <a href="#">
-                Careers
-              </a>
-            </li>
-
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Careers</a></li>
           </ul>
-
         </div>
 
-
-        <div class="footer-column">
-
+        <div class="footer-col">
           <h4>Legal</h4>
-
           <ul>
-
-            <li>
-              <a href="#">
-                Privacy
-              </a>
-            </li>
-
-            <li>
-              <a href="#">
-                Terms
-              </a>
-            </li>
-
-            <li>
-              <a href="#">
-                Cookies
-              </a>
-            </li>
-
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Cookies</a></li>
           </ul>
-
         </div>
-
       </div>
 
-
       <div class="footer-bottom">
-
-        <span>
-          © 2026 Applikart. All rights reserved.
-        </span>
-
+        <span>© 2026 Applikart. All rights reserved.</span>
 
         <div class="socials">
-
           <a href="#" aria-label="X">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <path d="M5 4 19 20"></path>
               <path d="M19 4 5 20"></path>
             </svg>
-
           </a>
-
-
           <a href="#" aria-label="LinkedIn">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M16 8a6 6 0 0 1 6 6v6"></path>
-              <path d="M2 9h4v11H2z"></path>
-              <path d="M4 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"></path>
-              <path d="M10 20V9h4"></path>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
             </svg>
-
           </a>
-
-
-          <a href="#" aria-label="Facebook">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          <a href="#" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
             </svg>
-
           </a>
-
         </div>
-
       </div>
-
     </div>
-
   </footer>
 
 </body>
