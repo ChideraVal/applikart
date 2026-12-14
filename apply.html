@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applikart — Find &amp; Apply to Jobs</title>
 
-  <title>Applikart — Find & Apply to Jobs</title>
-
-  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
 
@@ -18,12 +16,58 @@
   <script src="https://checkout.flutterwave.com/v3.js"></script>
 
   <style>
+    /* =========================================
+       1. COLOR PALETTE & DESIGN TOKENS
+    ========================================== */
+    :root {
+      --bg-cream: #faf6ef;
+      --bg-warm: #f3ece0;
+      --bg-card: #ffffff;
+      --bg-ink: #14121d;
+      --bg-ink-soft: #1f1c2e;
+
+      --text-ink: #14121d;
+      --text-body: #474358;
+      --text-muted: #76718a;
+      --text-on-dark: #f8f6fc;
+      --text-on-dark-muted: #b8b2cc;
+
+      --coral: #ff5a36;
+      --coral-dark: #e04320;
+      --coral-soft: #fff0ec;
+
+      --violet: #6d28d9;
+      --violet-soft: #f3e8ff;
+
+      --teal: #0d9488;
+      --teal-soft: #e6f7f5;
+
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+
+      --border-warm: #e6dfd3;
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+
+      --shadow-card: 0 14px 34px -10px rgba(20, 18, 29, 0.08);
+      --shadow-float: 0 24px 60px -15px rgba(20, 18, 29, 0.16);
+      --shadow-coral: 0 12px 28px -6px rgba(255, 90, 54, 0.38);
+
+      --container: 1140px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     /* =========================================
-       RESET
+       2. RESET & BASE
     ========================================== */
-
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -31,13 +75,19 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      color: #101828;
-      background: #f8fafc;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      color: var(--text-ink);
+      background: var(--bg-cream);
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", Georgia, serif;
     }
 
     button,
@@ -59,56 +109,24 @@
       color: inherit;
     }
 
-
     /* =========================================
-       VARIABLES
+       3. NAVBAR
     ========================================== */
-
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-
-      --text: #101828;
-      --muted: #667085;
-
-      --border: #e4e7ec;
-      --soft: #f8fafc;
-
-      --success: #16a34a;
-      --danger: #dc2626;
-
-      --white: #ffffff;
-
-      --radius: 16px;
-
-      --container: 1120px;
-    }
-
-
-    /* =========================================
-       NAVBAR
-    ========================================== */
-
     .navbar {
-      height: 74px;
-
-      background: rgba(255, 255, 255, 0.96);
-
-      backdrop-filter: blur(15px);
-
-      border-bottom: 1px solid var(--border);
-
+      height: 80px;
       position: sticky;
       top: 0;
       z-index: 1000;
+      background: rgba(250, 246, 239, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-warm);
     }
 
     .nav-inner {
-      width: min(100% - 40px, var(--container));
+      width: min(100% - 48px, var(--container));
       height: 100%;
-      margin: auto;
-
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -117,46 +135,48 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
-
-      font-size: 20px;
+      gap: 12px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.03em;
     }
 
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-
+    .logo-mark {
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
-
-      color: white;
-      background: var(--primary);
-
-      border-radius: 10px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--violet) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(109, 40, 217, 0.35);
     }
 
-    .logo-icon svg {
-      width: 20px;
-      height: 20px;
+    .logo-mark svg {
+      width: 22px;
+      height: 22px;
     }
 
     .back-home {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-
-      color: var(--muted);
-
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      color: var(--text-body);
       font-size: 13px;
-      font-weight: 600;
-
-      transition: color 0.2s ease;
+      font-weight: 700;
+      transition: all 0.22s var(--ease);
     }
 
     .back-home:hover {
-      color: var(--primary);
+      color: var(--coral-dark);
+      border-color: #d4cab9;
+      background: var(--bg-warm);
+      transform: translateX(-2px);
     }
 
     .back-home svg {
@@ -164,39 +184,43 @@
       height: 16px;
     }
 
-
     /* =========================================
-       PAGE HEADER
+       4. PAGE HEADER
     ========================================== */
-
     .page-header {
-      background: #ffffff;
-
-      border-bottom: 1px solid var(--border);
-
-      padding: 48px 20px 42px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 20%, rgba(255, 90, 54, 0.13), transparent 36%),
+        radial-gradient(circle at 14% 75%, rgba(109, 40, 217, 0.11), transparent 38%),
+        var(--bg-warm);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 52px 24px 46px;
     }
 
     .page-header-inner {
+      position: relative;
+      z-index: 1;
       width: min(100%, var(--container));
-      margin: auto;
+      margin: 0 auto;
     }
 
     .breadcrumb {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
-
-      color: var(--muted);
-
-      font-size: 11px;
-      font-weight: 600;
-
-      margin-bottom: 18px;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 20px;
     }
 
     .breadcrumb span:last-child {
-      color: var(--text);
+      color: var(--coral-dark);
     }
 
     .breadcrumb svg {
@@ -205,141 +229,114 @@
     }
 
     .page-header h1 {
-      font-size: clamp(30px, 4vw, 44px);
-
-      line-height: 1.15;
-
-      letter-spacing: -1.5px;
-
-      margin-bottom: 10px;
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      color: var(--text-ink);
     }
 
     .page-header p {
-      color: var(--muted);
-
-      font-size: 14px;
-
-      max-width: 630px;
+      color: var(--text-body);
+      font-size: 15.5px;
+      line-height: 1.7;
+      max-width: 640px;
     }
 
-
     /* =========================================
-       MAIN
+       5. MAIN & PROGRESS STEPS
     ========================================== */
-
     .main {
-      width: min(100% - 40px, var(--container));
-
+      width: min(100% - 48px, var(--container));
       margin: 0 auto;
-
-      padding: 45px 0 90px;
+      padding: 44px 0 96px;
     }
-
-
-    /* =========================================
-       PROGRESS
-    ========================================== */
 
     .progress {
       display: grid;
-
       grid-template-columns: repeat(3, 1fr);
-
-      gap: 10px;
-
-      margin-bottom: 30px;
+      gap: 14px;
+      margin-bottom: 32px;
     }
 
     .progress-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-
-      padding: 13px 15px;
-
+      gap: 12px;
+      padding: 15px 18px;
       background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: 12px;
-
-      color: var(--muted);
-
-      font-size: 11px;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      color: var(--text-body);
+      font-size: 13px;
       font-weight: 700;
+      box-shadow: 0 4px 14px rgba(20, 18, 29, 0.03);
     }
 
     .progress-number {
-      width: 25px;
-      height: 25px;
-
+      font-family: "JetBrains Mono", monospace;
+      width: 28px;
+      height: 28px;
       display: grid;
       place-items: center;
-
       flex-shrink: 0;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-      color: var(--primary);
+    .progress-item:nth-child(1) .progress-number {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+    }
 
-      background: var(--primary-light);
+    .progress-item:nth-child(2) .progress-number {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
 
-      border-radius: 50%;
-
-      font-size: 10px;
+    .progress-item:nth-child(3) .progress-number {
+      background: var(--teal-soft);
+      color: var(--teal);
     }
 
     .progress-item.active {
-      color: var(--primary);
-
-      border-color: #bfdbfe;
-
-      background: #f8fbff;
+      border-color: #d4cab9;
     }
 
-
     /* =========================================
-       FORM CARD
+       6. FORM CARD & SECTIONS
     ========================================== */
-
     .form-card {
-      background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: 20px;
-
-      padding: 30px;
-
-      box-shadow:
-        0 8px 30px rgba(16, 24, 40, 0.04);
-
-      margin-bottom: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
     }
 
     .card-header {
-      margin-bottom: 26px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-warm);
     }
 
     .card-header h2 {
-      font-size: 19px;
-
-      letter-spacing: -0.4px;
-
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
     .card-header p {
-      color: var(--muted);
-
-      font-size: 12px;
+      color: var(--text-body);
+      font-size: 13.5px;
     }
 
-
-    /* =========================================
-       FORM SECTIONS
-    ========================================== */
-
     .form-section {
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .form-section:last-child {
@@ -349,134 +346,114 @@
     .form-section-title {
       display: flex;
       align-items: center;
-      gap: 9px;
-
-      margin-bottom: 15px;
+      gap: 11px;
+      margin-bottom: 16px;
     }
 
     .form-section-title-icon {
-      width: 30px;
-      height: 30px;
-
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
+      border-radius: 10px;
+    }
 
-      color: var(--primary);
+    .icon-resume {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
 
-      background: var(--primary-light);
-
-      border-radius: 8px;
+    .icon-search {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
     }
 
     .form-section-title-icon svg {
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
     }
 
     .form-section-title h3 {
-      font-size: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
-
     /* =========================================
-       RESUME UPLOAD
+       7. RESUME UPLOAD
     ========================================== */
-
     .upload-box {
       position: relative;
-
-      border: 1.5px dashed #cbd5e1;
-
-      border-radius: 14px;
-
-      background: #f8fafc;
-
-      padding: 25px;
-
+      border: 1.5px dashed #cfc5b4;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      padding: 28px 24px;
       text-align: center;
-
-      transition: 0.2s ease;
+      transition: all 0.22s var(--ease);
     }
 
     .upload-box:hover,
     .upload-box.dragging {
-      border-color: var(--primary);
-
-      background: #f8fbff;
+      border-color: var(--coral);
+      background: #fff9f7;
     }
 
     .upload-box.has-file {
       border-style: solid;
-
-      border-color: #bfdbfe;
-
-      background: #f8fbff;
+      border-color: var(--teal);
+      background: var(--teal-soft);
     }
 
     .upload-input {
       position: absolute;
-
       inset: 0;
-
       opacity: 0;
-
       cursor: pointer;
     }
 
     .upload-icon {
-      width: 44px;
-      height: 44px;
-
+      width: 48px;
+      height: 48px;
       display: grid;
       place-items: center;
-
       margin: 0 auto 12px;
-
-      color: var(--primary);
-
-      background: var(--primary-light);
-
-      border-radius: 11px;
+      color: var(--violet);
+      background: var(--violet-soft);
+      border-radius: 14px;
     }
 
     .upload-icon svg {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
     }
 
     .upload-title {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-
+      color: var(--text-ink);
       margin-bottom: 4px;
     }
 
     .upload-description {
-      color: var(--muted);
-
-      font-size: 10px;
-
-      margin-bottom: 7px;
+      color: var(--text-body);
+      font-size: 12px;
+      margin-bottom: 6px;
     }
 
     .upload-format {
-      color: #98a2b3;
-
-      font-size: 9px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
     }
 
     .selected-file {
       display: none;
-
       align-items: center;
       justify-content: center;
-      gap: 9px;
-
+      gap: 8px;
       margin-top: 14px;
-
-      color: var(--success);
-
-      font-size: 11px;
+      color: var(--teal);
+      font-size: 12.5px;
       font-weight: 700;
     }
 
@@ -485,26 +462,19 @@
       height: 16px;
     }
 
-
     /* =========================================
-       FORM GRID
+       8. FORM INPUTS & DROPDOWNS
     ========================================== */
-
     .form-grid {
       display: grid;
-
       grid-template-columns: repeat(2, 1fr);
-
       gap: 18px;
     }
 
     .form-group {
       display: flex;
-
       flex-direction: column;
-
       gap: 7px;
-
       position: relative;
     }
 
@@ -513,125 +483,87 @@
     }
 
     .form-group label {
-      color: #344054;
-
-      font-size: 11px;
-
+      color: var(--text-ink);
+      font-size: 12.5px;
       font-weight: 700;
     }
 
     .required {
-      color: var(--danger);
+      color: var(--rose);
     }
 
     .input,
     .select {
       width: 100%;
-
-      height: 45px;
-
-      padding: 0 13px;
-
-      color: var(--text);
-
+      height: 46px;
+      padding: 0 14px;
+      color: var(--text-ink);
       background: #ffffff;
-
-      border: 1px solid #d0d5dd;
-
-      border-radius: 9px;
-
+      border: 1px solid var(--border-warm);
+      border-radius: 11px;
       outline: none;
-
-      font-size: 12px;
-
-      transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .input::placeholder {
-      color: #98a2b3;
+      color: var(--text-muted);
     }
 
     .input:focus,
     .select:focus {
-      border-color: var(--primary);
-
-      box-shadow:
-        0 0 0 3px rgba(37, 99, 235, 0.08);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3.5px rgba(255, 90, 54, 0.12);
     }
 
     .select {
       appearance: none;
-
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2376718a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-
-      background-position: right 12px center;
-
+      background-position: right 13px center;
       padding-right: 38px;
     }
 
-
-    /* =========================================
-       CUSTOM JOB TITLE DROPDOWN
-    ========================================== */
-
+    /* Custom Job Title Dropdown */
     .job-dropdown {
       position: relative;
     }
 
     .job-dropdown-button {
       width: 100%;
-      height: 45px;
-
-      padding: 0 13px;
-
+      height: 46px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-
       background: #ffffff;
-
-      border: 1px solid #d0d5dd;
-
-      border-radius: 9px;
-
-      color: #98a2b3;
-
-      font-size: 12px;
-
+      border: 1px solid var(--border-warm);
+      border-radius: 11px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
       text-align: left;
-
-      transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .job-dropdown-button.selected {
-      color: var(--text);
+      color: var(--text-ink);
+      font-weight: 600;
     }
 
     .job-dropdown-button:focus,
     .job-dropdown.open .job-dropdown-button {
       outline: none;
-
-      border-color: var(--primary);
-
-      box-shadow:
-        0 0 0 3px rgba(37, 99, 235, 0.08);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3.5px rgba(255, 90, 54, 0.12);
     }
 
     .job-dropdown-button svg {
       width: 16px;
       height: 16px;
-
       flex-shrink: 0;
-
-      color: #667085;
-
+      color: var(--text-muted);
       transition: transform 0.2s ease;
     }
 
@@ -641,26 +573,16 @@
 
     .job-dropdown-menu {
       display: none;
-
       position: absolute;
-
-      top: calc(100% + 7px);
-
+      top: calc(100% + 8px);
       left: 0;
       right: 0;
-
       z-index: 100;
-
       background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: 12px;
-
-      padding: 8px;
-
-      box-shadow:
-        0 15px 40px rgba(16, 24, 40, 0.12);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow-float);
     }
 
     .job-dropdown.open .job-dropdown-menu {
@@ -669,263 +591,191 @@
 
     .job-search-wrapper {
       position: relative;
-
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .job-search-wrapper svg {
       position: absolute;
-
-      left: 11px;
+      left: 12px;
       top: 50%;
-
       width: 15px;
       height: 15px;
-
       transform: translateY(-50%);
-
-      color: #98a2b3;
-
+      color: var(--text-muted);
       pointer-events: none;
     }
 
     .job-search-input {
       width: 100%;
-
       height: 40px;
-
-      padding: 0 12px 0 34px;
-
-      border: 1px solid #d0d5dd;
-
-      border-radius: 8px;
-
+      padding: 0 12px 0 36px;
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
       outline: none;
-
-      color: var(--text);
-
-      font-size: 11px;
+      color: var(--text-ink);
+      background: var(--bg-cream);
+      font-size: 12.5px;
     }
 
     .job-search-input:focus {
-      border-color: var(--primary);
+      border-color: var(--coral);
+      background: #ffffff;
     }
 
     .job-options {
       max-height: 245px;
-
       overflow-y: auto;
     }
 
     .job-option {
       width: 100%;
-
       display: flex;
       align-items: center;
       justify-content: flex-start;
-
-      gap: 12px;
-
-      padding: 10px 11px;
-
+      gap: 10px;
+      padding: 10px 12px;
       border: none;
-
       background: transparent;
-
-      border-radius: 8px;
-
-      color: var(--text);
-
+      border-radius: 9px;
+      color: var(--text-ink);
       text-align: left;
-
-      font-size: 11px;
-
-      transition: background 0.15s ease;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .job-option:hover {
-      background: var(--primary-light);
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      font-weight: 600;
     }
 
     .job-option-name {
       min-width: 0;
-
       white-space: nowrap;
-
       overflow: hidden;
-
       text-overflow: ellipsis;
     }
 
     .no-job-options {
       padding: 18px 10px;
-
       text-align: center;
-
-      color: var(--muted);
-
-      font-size: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
     }
-
-
-    /* =========================================
-       SELECTED JOB HINT
-    ========================================== */
 
     .selected-job-hint {
       display: none;
-
-      margin-top: 7px;
-
-      color: var(--primary);
-
-      font-size: 9px;
-
-      font-weight: 600;
+      margin-top: 4px;
+      color: var(--teal);
+      font-size: 11.5px;
+      font-weight: 700;
     }
 
     .selected-job-hint.show {
       display: block;
     }
 
-
-    /* =========================================
-       SOURCE MULTI SELECT
-    ========================================== */
-
+    /* Source Multi-Select Dropdown */
     .source-dropdown {
       position: relative;
     }
 
     .source-dropdown-button {
       width: 100%;
-      height: 45px;
-
-      padding: 0 13px;
-
+      height: 46px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-
       background: #ffffff;
-
-      border: 1px solid #d0d5dd;
-
-      border-radius: 9px;
-
-      color: #98a2b3;
-
-      font-size: 12px;
-
+      border: 1px solid var(--border-warm);
+      border-radius: 11px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
       text-align: left;
-
-      transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .source-dropdown-button.selected {
-      color: var(--text);
+      color: var(--text-ink);
+      font-weight: 600;
     }
 
     .source-dropdown.open .source-dropdown-button {
-      border-color: var(--primary);
-
-      box-shadow:
-        0 0 0 3px rgba(37, 99, 235, 0.08);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3.5px rgba(255, 90, 54, 0.12);
     }
 
     .source-button-content {
       min-width: 0;
-
       overflow: hidden;
-
       white-space: nowrap;
-
       text-overflow: ellipsis;
     }
 
     .source-dropdown-button svg {
       width: 16px;
       height: 16px;
-
       flex-shrink: 0;
-
-      color: #667085;
-
+      color: var(--text-muted);
       transition: transform 0.2s ease;
     }
 
-    .source-dropdown.open
-    .source-dropdown-button svg {
+    .source-dropdown.open .source-dropdown-button svg {
       transform: rotate(180deg);
     }
 
     .source-dropdown-menu {
       display: none;
-
       position: absolute;
-
-      top: calc(100% + 7px);
-
+      top: calc(100% + 8px);
       left: 0;
       right: 0;
-
       z-index: 100;
-
-      padding: 8px;
-
+      padding: 10px;
       background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: 12px;
-
-      box-shadow:
-        0 15px 40px rgba(16, 24, 40, 0.12);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      box-shadow: var(--shadow-float);
     }
 
-    .source-dropdown.open
-    .source-dropdown-menu {
+    .source-dropdown.open .source-dropdown-menu {
       display: block;
+    }
+
+    #sourceOptions {
+      max-height: 250px;
+      overflow-y: auto;
     }
 
     .source-option {
       width: 100%;
-
       display: flex;
       align-items: center;
-
       gap: 10px;
-
-      padding: 10px 9px;
-
+      padding: 9px 10px;
       border: none;
-
-      border-radius: 8px;
-
+      border-radius: 9px;
       background: transparent;
-
-      color: var(--text);
-
+      color: var(--text-ink);
       text-align: left;
-
-      font-size: 11px;
-
+      font-size: 12.5px;
+      font-weight: 500;
       transition: background 0.15s ease;
     }
 
     .source-option:hover {
-      background: var(--primary-light);
+      background: var(--violet-soft);
     }
 
     .source-option input {
       width: 15px;
       height: 15px;
-
-      accent-color: var(--primary);
-
+      accent-color: var(--coral);
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .source-option-label {
@@ -934,103 +784,73 @@
 
     .source-divider {
       height: 1px;
-
-      background: var(--border);
-
-      margin: 5px 4px;
+      background: var(--border-warm);
+      margin: 6px 4px;
     }
 
     .source-selection-info {
-      padding: 8px 9px 3px;
-
-      color: #98a2b3;
-
-      font-size: 9px;
-
-      font-weight: 600;
+      padding: 6px 10px 2px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
     }
 
-
     /* =========================================
-       SEARCH BUTTON
+       9. SEARCH ACTION BAR
     ========================================== */
-
     .search-area {
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      gap: 20px;
-
+      gap: 24px;
       padding-top: 24px;
-
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-warm);
     }
 
     .search-help {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-
-      color: var(--muted);
-
-      font-size: 10px;
-
-      max-width: 430px;
+      gap: 10px;
+      color: var(--text-body);
+      font-size: 12px;
+      line-height: 1.65;
+      max-width: 480px;
     }
 
     .search-help svg {
-      width: 15px;
-      height: 15px;
-
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
-
-      margin-top: 1px;
-
-      color: var(--primary);
+      margin-top: 2px;
+      color: var(--coral);
     }
 
     .search-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-
-      min-width: 155px;
-
-      height: 46px;
-
-      padding: 0 20px;
-
+      gap: 9px;
+      min-width: 170px;
+      height: 48px;
+      padding: 0 22px;
       color: #ffffff;
-
-      background: var(--primary);
-
+      background: linear-gradient(135deg, var(--coral) 0%, #ff7b47 100%);
       border: none;
-
-      border-radius: 9px;
-
-      font-size: 12px;
-
+      border-radius: 12px;
+      font-size: 13.5px;
       font-weight: 700;
-
-      transition: 0.2s ease;
+      box-shadow: var(--shadow-coral);
+      transition: all 0.25s var(--ease);
     }
 
     .search-button:hover:not(:disabled) {
-      background: var(--primary-dark);
-
-      transform: translateY(-1px);
-
-      box-shadow:
-        0 8px 20px rgba(37, 99, 235, 0.18);
+      background: linear-gradient(135deg, var(--coral-dark) 0%, var(--coral) 100%);
+      transform: translateY(-2px);
     }
 
     .search-button:disabled {
-      opacity: 0.75;
-
+      opacity: 0.7;
       transform: none;
-
       box-shadow: none;
     }
 
@@ -1042,21 +862,15 @@
     .button-spinner {
       width: 16px;
       height: 16px;
-
       border: 2px solid rgba(255, 255, 255, 0.35);
-
       border-top-color: #ffffff;
-
       border-radius: 50%;
-
       animation: spin 0.7s linear infinite;
     }
 
-
     /* =========================================
-       RESULTS
+       10. RESULTS & PURCHASE CARD
     ========================================== */
-
     .results-section {
       display: none;
     }
@@ -1066,35 +880,20 @@
     }
 
     .results-card {
-      background: #ffffff;
-
-      border: 1px solid var(--border);
-
-      border-radius: 20px;
-
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-
-      box-shadow:
-        0 8px 30px rgba(16, 24, 40, 0.04);
+      box-shadow: var(--shadow-card);
     }
-
-
-    /* =========================================
-       LOADING STATE
-    ========================================== */
 
     .results-loading {
       display: none;
-
       min-height: 250px;
-
-      padding: 45px 25px;
-
+      padding: 48px 25px;
       align-items: center;
       justify-content: center;
-
       flex-direction: column;
-
       text-align: center;
     }
 
@@ -1103,42 +902,29 @@
     }
 
     .loading-spinner {
-      width: 42px;
-      height: 42px;
-
-      border: 3px solid #dbeafe;
-
-      border-top-color: var(--primary);
-
+      width: 44px;
+      height: 44px;
+      border: 3.5px solid var(--coral-soft);
+      border-top-color: var(--coral);
       border-radius: 50%;
-
-      margin-bottom: 17px;
-
+      margin-bottom: 18px;
       animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     .results-loading h3 {
-      font-size: 14px;
-
+      font-size: 16px;
+      font-weight: 800;
       margin-bottom: 5px;
     }
 
     .results-loading p {
-      color: var(--muted);
-
-      font-size: 10px;
+      color: var(--text-muted);
+      font-size: 12.5px;
     }
-
-
-    /* =========================================
-       RESULTS CONTENT
-    ========================================== */
 
     .results-content {
       display: none;
@@ -1149,227 +935,165 @@
     }
 
     .results-top {
-      padding: 28px;
-
-      border-bottom: 1px solid var(--border);
-
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border-warm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      gap: 25px;
+      gap: 24px;
     }
 
     .results-count {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 14px;
     }
 
     .count-icon {
-      width: 48px;
-      height: 48px;
-
+      width: 50px;
+      height: 50px;
       display: grid;
       place-items: center;
-
-      color: var(--primary);
-
-      background: var(--primary-light);
-
-      border-radius: 11px;
-
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-radius: 14px;
       flex-shrink: 0;
     }
 
     .count-icon svg {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
     }
 
     .results-count strong {
+      font-family: "JetBrains Mono", monospace;
       display: block;
-
-      font-size: 22px;
-
-      letter-spacing: -0.5px;
-
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       line-height: 1.2;
+      color: var(--text-ink);
     }
 
     .results-count span {
       display: block;
-
-      color: var(--muted);
-
-      font-size: 10px;
-
-      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 3px;
     }
 
     .results-summary {
-      color: var(--muted);
-
-      font-size: 10px;
-
+      color: var(--text-body);
+      font-size: 12.5px;
       text-align: right;
-
       max-width: 400px;
     }
 
-
-    /* =========================================
-       SEARCH SUMMARY
-    ========================================== */
-
     .search-summary {
-      padding: 22px 28px;
-
-      background: #fbfcfe;
-
-      border-bottom: 1px solid var(--border);
+      padding: 22px 32px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border-warm);
     }
 
     .summary-label {
-      color: #98a2b3;
-
-      font-size: 9px;
-
-      font-weight: 700;
-
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 800;
       text-transform: uppercase;
-
-      letter-spacing: 0.6px;
-
-      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
     }
 
     .summary-title {
-      font-size: 15px;
-
+      font-size: 17px;
       font-weight: 800;
-
-      letter-spacing: -0.2px;
-
+      letter-spacing: -0.02em;
       margin-bottom: 12px;
+      color: var(--text-ink);
     }
 
     .filter-tags {
       display: flex;
-
       flex-wrap: wrap;
-
-      gap: 7px;
+      gap: 8px;
     }
 
     .filter-tag {
       display: inline-flex;
       align-items: center;
-
-      padding: 6px 9px;
-
-      color: #475467;
-
+      padding: 6px 11px;
+      color: var(--text-body);
       background: #ffffff;
-
-      border: 1px solid #e4e7ec;
-
+      border: 1px solid var(--border-warm);
       border-radius: 999px;
-
-      font-size: 9px;
-
+      font-size: 11px;
       font-weight: 600;
     }
 
     .filter-tag.source {
-      color: var(--primary);
-
-      background: var(--primary-light);
-
-      border-color: #dbeafe;
+      color: var(--violet);
+      background: var(--violet-soft);
+      border-color: rgba(109, 40, 217, 0.16);
+      font-weight: 700;
     }
 
-
-    /* =========================================
-       PURCHASE SECTION
-    ========================================== */
-
+    /* Purchase Section */
     .purchase-section {
-      padding: 25px 28px;
-
-      border-bottom: 1px solid var(--border);
-
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border-warm);
       background: #ffffff;
     }
 
     .purchase-header {
-      margin-bottom: 17px;
+      margin-bottom: 18px;
     }
 
     .purchase-header h3 {
-      font-size: 14px;
-
+      font-size: 16px;
+      font-weight: 800;
       margin-bottom: 4px;
     }
 
     .purchase-header p {
-      color: var(--muted);
-
-      font-size: 10px;
+      color: var(--text-body);
+      font-size: 12.5px;
     }
 
     .purchase-layout {
       display: grid;
-
       grid-template-columns: 1fr auto;
-
-      gap: 18px;
-
+      gap: 20px;
       align-items: center;
     }
 
     .quantity-control {
       display: inline-flex;
-
       align-items: center;
-
       width: fit-content;
-
-      min-width: 250px;
-
-      height: 50px;
-
-      border: 1px solid #d0d5dd;
-
-      border-radius: 11px;
-
+      min-width: 265px;
+      height: 52px;
+      border: 1px solid var(--border-warm);
+      border-radius: 13px;
       overflow: hidden;
-
       background: #ffffff;
     }
 
     .quantity-button {
-      width: 50px;
+      width: 52px;
       height: 100%;
-
       display: grid;
       place-items: center;
-
       border: none;
-
-      background: #f8fafc;
-
-      color: var(--text);
-
+      background: var(--bg-cream);
+      color: var(--text-ink);
       font-size: 20px;
-
-      transition: 0.2s ease;
+      font-weight: 700;
+      transition: all 0.2s ease;
     }
 
     .quantity-button:hover:not(:disabled) {
-      background: var(--primary-light);
-
-      color: var(--primary);
+      background: var(--coral-soft);
+      color: var(--coral-dark);
     }
 
     .quantity-button:disabled {
@@ -1377,153 +1101,127 @@
     }
 
     .quantity-display {
-      min-width: 148px;
-
+      min-width: 155px;
       text-align: center;
-
-      font-size: 12px;
-
-      font-weight: 800;
-
-      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-ink);
     }
 
     .quantity-display span {
+      font-family: "Plus Jakarta Sans", sans-serif;
       display: block;
-
-      color: var(--muted);
-
-      font-size: 8px;
-
+      color: var(--text-muted);
+      font-size: 10px;
       font-weight: 600;
-
       margin-top: 1px;
     }
 
     .purchase-price {
       text-align: right;
-
-      min-width: 150px;
+      min-width: 160px;
     }
 
     .purchase-price-label {
-      color: var(--muted);
-
-      font-size: 9px;
-
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
       margin-bottom: 2px;
     }
 
     .purchase-price-value {
-      color: var(--text);
-
-      font-size: 22px;
-
-      font-weight: 800;
-
-      letter-spacing: -0.5px;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--coral-dark);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
     }
 
     .purchase-note {
       margin-top: 10px;
-
-      color: #98a2b3;
-
-      font-size: 9px;
+      color: var(--text-muted);
+      font-size: 11.5px;
     }
 
+    .payment-status {
+      display: none;
+      padding: 13px 32px;
+      color: var(--violet);
+      background: var(--violet-soft);
+      border-bottom: 1px solid var(--border-warm);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
 
-    /* =========================================
-       RESULTS FOOTER
-    ========================================== */
+    .payment-status.show {
+      display: block;
+    }
 
     .results-footer {
-      padding: 24px 28px;
-
-      background: #f8fbff;
-
+      padding: 24px 32px;
+      background: var(--bg-warm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      gap: 20px;
+      gap: 24px;
     }
 
     .apply-message {
       display: flex;
       align-items: flex-start;
-
-      gap: 9px;
+      gap: 11px;
     }
 
     .apply-message svg {
-      width: 17px;
-      height: 17px;
-
-      color: var(--primary);
-
+      width: 18px;
+      height: 18px;
+      color: var(--teal);
       flex-shrink: 0;
-
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .apply-message strong {
       display: block;
-
-      font-size: 11px;
-
+      font-size: 13px;
+      font-weight: 800;
       margin-bottom: 2px;
     }
 
     .apply-message span {
       display: block;
-
-      color: var(--muted);
-
-      font-size: 9px;
+      color: var(--text-body);
+      font-size: 11.5px;
     }
 
     .apply-all-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-
-      min-width: 225px;
-
-      height: 45px;
-
-      padding: 0 18px;
-
+      gap: 9px;
+      min-width: 240px;
+      height: 48px;
+      padding: 0 20px;
       color: #ffffff;
-
-      background: var(--primary);
-
+      background: var(--bg-ink);
       border: none;
-
-      border-radius: 9px;
-
-      font-size: 11px;
-
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 700;
-
-      transition: 0.2s ease;
+      box-shadow: 0 10px 24px -6px rgba(20, 18, 29, 0.25);
+      transition: all 0.25s var(--ease);
     }
 
     .apply-all-btn:hover:not(:disabled) {
-      background: var(--primary-dark);
-
-      transform: translateY(-1px);
-
-      box-shadow:
-        0 8px 20px rgba(37, 99, 235, 0.18);
+      background: var(--coral);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-coral);
     }
 
     .apply-all-btn:disabled {
-      opacity: 0.65;
-
+      opacity: 0.6;
       transform: none;
-
       box-shadow: none;
     }
 
@@ -1532,51 +1230,17 @@
       height: 16px;
     }
 
-
     /* =========================================
-       PAYMENT STATUS
+       11. SUCCESS MODAL
     ========================================== */
-
-    .payment-status {
-      display: none;
-
-      padding: 13px 28px;
-
-      color: var(--muted);
-
-      background: #fbfcfe;
-
-      border-bottom: 1px solid var(--border);
-
-      font-size: 9px;
-
-      text-align: center;
-    }
-
-    .payment-status.show {
-      display: block;
-    }
-
-
-    /* =========================================
-       SUCCESS MODAL
-    ========================================== */
-
     .modal-overlay {
       display: none;
-
       position: fixed;
-
       inset: 0;
-
       z-index: 2000;
-
       padding: 20px;
-
-      background: rgba(16, 24, 40, 0.55);
-
-      backdrop-filter: blur(4px);
-
+      background: rgba(20, 18, 29, 0.6);
+      backdrop-filter: blur(5px);
       align-items: center;
       justify-content: center;
     }
@@ -1587,19 +1251,13 @@
 
     .modal {
       width: min(100%, 440px);
-
       background: #ffffff;
-
-      border-radius: 20px;
-
-      padding: 32px;
-
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
       text-align: center;
-
-      box-shadow:
-        0 25px 80px rgba(16, 24, 40, 0.2);
-
-      animation: modalIn 0.25s ease;
+      box-shadow: var(--shadow-float);
+      animation: modalIn 0.25s var(--ease);
     }
 
     @keyframes modalIn {
@@ -1607,7 +1265,6 @@
         opacity: 0;
         transform: translateY(15px) scale(0.98);
       }
-
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -1615,109 +1272,84 @@
     }
 
     .modal-icon {
-      width: 60px;
-      height: 60px;
-
+      width: 62px;
+      height: 62px;
       display: grid;
       place-items: center;
-
       margin: 0 auto 18px;
-
-      color: var(--success);
-
-      background: #dcfce7;
-
+      color: var(--teal);
+      background: var(--teal-soft);
       border-radius: 50%;
     }
 
     .modal-icon svg {
-      width: 27px;
-      height: 27px;
+      width: 28px;
+      height: 28px;
     }
 
     .modal h2 {
-      font-size: 21px;
-
+      font-size: 23px;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
     .modal p {
-      color: var(--muted);
-
-      font-size: 12px;
-
+      color: var(--text-body);
+      font-size: 13px;
       line-height: 1.7;
-
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .modal-close {
       width: 100%;
-
-      height: 44px;
-
+      height: 46px;
       border: none;
-
-      border-radius: 9px;
-
+      border-radius: 12px;
       color: #ffffff;
-
-      background: var(--primary);
-
-      font-size: 11px;
-
+      background: linear-gradient(135deg, var(--coral) 0%, #ff7b47 100%);
+      font-size: 13px;
       font-weight: 700;
+      box-shadow: var(--shadow-coral);
     }
 
-
     /* =========================================
-       FOOTER
+       12. FOOTER
     ========================================== */
-
     footer {
-      padding: 25px 20px;
-
-      border-top: 1px solid var(--border);
-
-      background: #ffffff;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border-warm);
+      background: var(--bg-warm);
     }
 
     .footer-inner {
       width: min(100%, var(--container));
-
-      margin: auto;
-
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      color: var(--muted);
-
-      font-size: 10px;
+      color: var(--text-muted);
+      font-size: 12.5px;
     }
 
-
     /* =========================================
-       RESPONSIVE
+       13. RESPONSIVE
     ========================================== */
-
     @media (max-width: 760px) {
-
       .nav-inner {
-        width: min(100% - 28px, var(--container));
+        width: min(100% - 32px, var(--container));
       }
 
       .back-home {
-        font-size: 11px;
+        font-size: 12px;
+        padding: 8px 12px;
       }
 
       .page-header {
-        padding: 35px 15px;
+        padding: 36px 18px;
       }
 
       .main {
-        width: min(100% - 28px, var(--container));
-
+        width: min(100% - 32px, var(--container));
         padding-top: 28px;
       }
 
@@ -1726,7 +1358,7 @@
       }
 
       .form-card {
-        padding: 22px 18px;
+        padding: 24px 18px;
       }
 
       .form-grid {
@@ -1747,25 +1379,21 @@
       }
 
       .results-top {
-        padding: 20px;
-
+        padding: 22px 20px;
         align-items: flex-start;
-
         flex-direction: column;
       }
 
       .results-summary {
         text-align: left;
-
         max-width: none;
       }
 
-      .search-summary {
-        padding: 20px;
-      }
-
-      .purchase-section {
-        padding: 22px 20px;
+      .search-summary,
+      .purchase-section,
+      .results-footer {
+        padding-left: 20px;
+        padding-right: 20px;
       }
 
       .purchase-layout {
@@ -1785,10 +1413,7 @@
       }
 
       .results-footer {
-        padding: 20px;
-
         flex-direction: column;
-
         align-items: stretch;
       }
 
@@ -1796,62 +1421,33 @@
         width: 100%;
       }
 
-      .payment-status {
-        padding: 13px 20px;
-      }
-
       .footer-inner {
         flex-direction: column;
-
         gap: 8px;
-
         text-align: center;
       }
-
     }
 
-
     @media (max-width: 430px) {
-
       .logo {
-        font-size: 18px;
+        font-size: 19px;
       }
 
       .logo-icon {
-        width: 33px;
-        height: 33px;
+        width: 36px;
+        height: 36px;
       }
 
       .back-home span {
         display: none;
       }
 
-      .page-header h1 {
-        font-size: 30px;
-      }
-
-      .page-header p {
-        font-size: 12px;
-      }
-
       .upload-box {
-        padding: 22px 15px;
+        padding: 22px 16px;
       }
 
       .results-count strong {
-        font-size: 19px;
-      }
-
-      .filter-tags {
-        gap: 6px;
-      }
-
-      .filter-tag {
-        font-size: 8px;
-      }
-
-      .results-loading {
-        min-height: 220px;
+        font-size: 20px;
       }
 
       .quantity-display {
@@ -1859,218 +1455,109 @@
       }
 
       .quantity-button {
-        width: 46px;
+        width: 48px;
       }
-
     }
-
   </style>
 </head>
 
-
 <body>
-
 
   <!-- =========================================
        NAVBAR
   ========================================== -->
-
   <header class="navbar">
-
     <div class="nav-inner">
-
       <a href="index.html" class="logo">
-
-        <span class="logo-icon">
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 4v16"></path>
-            <path d="M5 4h9a4 4 0 0 1 0 8H5"></path>
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="14" height="5" rx="2"></rect>
+            <rect x="7" y="11" width="14" height="5" rx="2" opacity="0.85"></rect>
+            <path d="M5 19h8"></path>
+            <path d="m19 3 .6 1.8L21.4 5.4l-1.8.6L19 7.8l-.6-1.8-1.8-.6 1.8-.6L19 3Z" fill="currentColor" stroke="none"></path>
           </svg>
-
         </span>
-
         Applikart
-
       </a>
-
 
       <a href="index.html" class="back-home">
-
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m15 18-6-6 6-6"></path>
         </svg>
-
         <span>Back to home</span>
-
       </a>
-
     </div>
-
   </header>
-
 
   <!-- =========================================
        PAGE HEADER
   ========================================== -->
-
   <section class="page-header">
-
     <div class="page-header-inner">
-
       <div class="breadcrumb">
-
         <span>Home</span>
-
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="m9 18 6-6-6-6"></path>
         </svg>
-
-        <span>Find & Apply</span>
-
+        <span>Find &amp; Apply</span>
       </div>
 
-
-      <h1>
-        Find jobs and apply to them all at once.
-      </h1>
-
+      <h1>Find jobs and apply to them all at once.</h1>
       <p>
         Upload your resume, choose the job you want,
         set your preferences, and discover thousands
         of matching opportunities.
       </p>
-
     </div>
-
   </section>
-
 
   <!-- =========================================
        MAIN
   ========================================== -->
-
   <main class="main">
 
-
-    <!-- =======================================
-         PROGRESS
-    ======================================== -->
-
+    <!-- PROGRESS -->
     <div class="progress">
-
       <div class="progress-item active">
-
-        <span class="progress-number">
-          1
-        </span>
-
+        <span class="progress-number">01</span>
         Upload resume
-
       </div>
-
-
       <div class="progress-item active">
-
-        <span class="progress-number">
-          2
-        </span>
-
+        <span class="progress-number">02</span>
         Search jobs
-
       </div>
-
-
       <div class="progress-item active">
-
-        <span class="progress-number">
-          3
-        </span>
-
+        <span class="progress-number">03</span>
         Apply to jobs
-
       </div>
-
     </div>
 
-
-    <!-- =======================================
-         SEARCH FORM
-    ======================================== -->
-
+    <!-- SEARCH FORM -->
     <div class="form-card">
-
       <div class="card-header">
-
-        <h2>
-          Tell us what you're looking for
-        </h2>
-
+        <h2>Tell us what you're looking for</h2>
         <p>
           Choose a job title and set your preferences
           to find matching opportunities.
         </p>
-
       </div>
-
 
       <form id="jobSearchForm">
 
-
-        <!-- ===================================
-             RESUME
-        ==================================== -->
-
+        <!-- RESUME -->
         <div class="form-section">
-
           <div class="form-section-title">
-
-            <div class="form-section-title-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 2v6h6"></path>
-                <path d="M8 13h8"></path>
-                <path d="M8 17h5"></path>
+            <div class="form-section-title-icon icon-resume">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                <path d="m9 15 2 2 4-4"></path>
               </svg>
-
             </div>
-
-            <h3>
-              Your resume
-            </h3>
-
+            <h3>Your resume</h3>
           </div>
 
-
           <div class="upload-box" id="uploadBox">
-
             <input
               type="file"
               id="resume"
@@ -2079,155 +1566,63 @@
               required
             />
 
-
             <div class="upload-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="17 8 12 3 7 8"></polyline>
                 <line x1="12" y1="3" x2="12" y2="15"></line>
               </svg>
-
             </div>
 
-
-            <div class="upload-title">
-              Click to upload your resume
-            </div>
-
-            <div class="upload-description">
-              Or drag and drop your resume here
-            </div>
-
-            <div class="upload-format">
-              PDF, DOC or DOCX · Maximum 5MB
-            </div>
-
+            <div class="upload-title">Click to upload your resume</div>
+            <div class="upload-description">Or drag and drop your resume here</div>
+            <div class="upload-format">PDF, DOC or DOCX · Maximum 5MB</div>
 
             <div class="selected-file" id="selectedFile">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
-
-              <span id="fileName">
-                Resume selected
-              </span>
-
+              <span id="fileName">Resume selected</span>
             </div>
-
           </div>
-
         </div>
 
-
-        <!-- ===================================
-             JOB SEARCH
-        ==================================== -->
-
+        <!-- JOB SEARCH -->
         <div class="form-section">
-
           <div class="form-section-title">
-
-            <div class="form-section-title-icon">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+            <div class="form-section-title-icon icon-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-4-4"></path>
+                <path d="m21 21-4.35-4.35"></path>
               </svg>
-
             </div>
-
-            <h3>
-              Job search
-            </h3>
-
+            <h3>Job search</h3>
           </div>
-
 
           <div class="form-grid">
 
-
-            <!-- =================================
-                 JOB TITLE
-            ================================== -->
-
+            <!-- JOB TITLE -->
             <div class="form-group full">
+              <label>Job title <span class="required">*</span></label>
 
-              <label>
-                Job title <span class="required">*</span>
-              </label>
-
-
-              <div
-                class="job-dropdown"
-                id="jobDropdown"
-              >
-
+              <div class="job-dropdown" id="jobDropdown">
                 <button
                   type="button"
                   class="job-dropdown-button"
                   id="jobDropdownButton"
                 >
-
-                  <span id="selectedJobText">
-                    Search or select a job title
-                  </span>
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
+                  <span id="selectedJobText">Search or select a job title</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m6 9 6 6 6-6"></path>
                   </svg>
-
                 </button>
 
-
-                <div
-                  class="job-dropdown-menu"
-                  id="jobDropdownMenu"
-                >
-
+                <div class="job-dropdown-menu" id="jobDropdownMenu">
                   <div class="job-search-wrapper">
-
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="11" cy="11" r="7"></circle>
-                      <path d="m20 20-4-4"></path>
+                      <path d="m21 21-4.35-4.35"></path>
                     </svg>
-
                     <input
                       type="text"
                       id="jobSearchInput"
@@ -2235,384 +1630,156 @@
                       placeholder="Search job titles..."
                       autocomplete="off"
                     />
-
                   </div>
-
-
-                  <div
-                    class="job-options"
-                    id="jobOptions"
-                  ></div>
-
+                  <div class="job-options" id="jobOptions"></div>
                 </div>
-
               </div>
 
-
-              <div
-                class="selected-job-hint"
-                id="selectedJobHint"
-              >
+              <div class="selected-job-hint" id="selectedJobHint">
                 Select a job title from the available list.
               </div>
-
             </div>
 
-
-            <!-- =================================
-                 LOCATION
-            ================================== -->
-
+            <!-- LOCATION -->
             <div class="form-group">
-
-              <label for="location">
-                Location
-              </label>
-
-              <select
-                id="location"
-                class="select"
-              ></select>
-
+              <label for="location">Location</label>
+              <select id="location" class="select"></select>
             </div>
 
-
-            <!-- =================================
-                 JOB TYPE
-            ================================== -->
-
+            <!-- JOB TYPE -->
             <div class="form-group">
-
-              <label for="jobType">
-                Job type
-              </label>
-
-              <select
-                id="jobType"
-                class="select"
-              ></select>
-
+              <label for="jobType">Job type</label>
+              <select id="jobType" class="select"></select>
             </div>
 
-
-            <!-- =================================
-                 EXPERIENCE
-            ================================== -->
-
+            <!-- EXPERIENCE -->
             <div class="form-group">
-
-              <label for="experience">
-                Experience level
-              </label>
-
-              <select
-                id="experience"
-                class="select"
-              ></select>
-
+              <label for="experience">Experience level</label>
+              <select id="experience" class="select"></select>
             </div>
 
-
-            <!-- =================================
-                 WORK ARRANGEMENT
-            ================================== -->
-
+            <!-- WORK ARRANGEMENT -->
             <div class="form-group">
-
-              <label for="arrangement">
-                Work arrangement
-              </label>
-
-              <select
-                id="arrangement"
-                class="select"
-              ></select>
-
+              <label for="arrangement">Work arrangement</label>
+              <select id="arrangement" class="select"></select>
             </div>
 
-
-            <!-- =================================
-                 JOB SOURCES
-            ================================== -->
-
+            <!-- JOB SOURCES -->
             <div class="form-group full">
+              <label>Job sources</label>
 
-              <label>
-                Job sources
-              </label>
-
-
-              <div
-                class="source-dropdown"
-                id="sourceDropdown"
-              >
-
+              <div class="source-dropdown" id="sourceDropdown">
                 <button
                   type="button"
                   class="source-dropdown-button"
                   id="sourceDropdownButton"
                 >
-
-                  <span
-                    class="source-button-content"
-                    id="sourceButtonText"
-                  >
+                  <span class="source-button-content" id="sourceButtonText">
                     All job sources
                   </span>
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m6 9 6 6 6-6"></path>
                   </svg>
-
                 </button>
 
-
-                <div
-                  class="source-dropdown-menu"
-                  id="sourceDropdownMenu"
-                >
-
+                <div class="source-dropdown-menu" id="sourceDropdownMenu">
                   <div id="sourceOptions"></div>
-
                   <div class="source-divider"></div>
-
-                  <div
-                    class="source-selection-info"
-                    id="sourceSelectionInfo"
-                  >
+                  <div class="source-selection-info" id="sourceSelectionInfo">
                     All sources selected
                   </div>
-
                 </div>
-
               </div>
-
             </div>
 
           </div>
-
         </div>
 
-
-        <!-- ===================================
-             SEARCH ACTION
-        ==================================== -->
-
+        <!-- SEARCH ACTION -->
         <div class="search-area">
-
           <div class="search-help">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M12 16v-4"></path>
               <path d="M12 8h.01"></path>
             </svg>
-
             <span>
               We'll show you how many jobs match your search before
               you apply. You can then choose how many jobs you'd like
-              to apply to and pay securely to finalize your application.
+              to apply to at ₦1,000 per 100 jobs and pay securely to finalize.
             </span>
-
           </div>
 
-
-          <button
-            type="submit"
-            class="search-button"
-            id="searchButton"
-          >
-
-            <svg
-              class="search-button-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+          <button type="submit" class="search-button" id="searchButton">
+            <svg class="search-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-4-4"></path>
+              <path d="m21 21-4.35-4.35"></path>
             </svg>
-
-            <span id="searchButtonText">
-              Search Jobs
-            </span>
-
+            <span id="searchButtonText">Search Jobs</span>
           </button>
-
         </div>
 
       </form>
-
     </div>
-
 
     <!-- =======================================
          RESULTS
     ======================================== -->
-
-    <section
-      class="results-section"
-      id="resultsSection"
-    >
-
+    <section class="results-section" id="resultsSection">
       <div class="results-card">
 
-
-        <!-- ===================================
-             LOADING
-        ==================================== -->
-
-        <div
-          class="results-loading"
-          id="resultsLoading"
-        >
-
+        <!-- LOADING -->
+        <div class="results-loading" id="resultsLoading">
           <div class="loading-spinner"></div>
-
-          <h3>
-            Finding matching jobs...
-          </h3>
-
-          <p>
-            Searching across your selected job sources.
-          </p>
-
+          <h3>Finding matching jobs...</h3>
+          <p>Searching across your selected job sources.</p>
         </div>
 
+        <!-- RESULTS CONTENT -->
+        <div class="results-content" id="resultsContent">
 
-        <!-- ===================================
-             RESULTS CONTENT
-        ==================================== -->
-
-        <div
-          class="results-content"
-          id="resultsContent"
-        >
-
-
-          <!-- =================================
-               RESULT COUNT
-          ================================== -->
-
+          <!-- RESULT COUNT -->
           <div class="results-top">
-
             <div class="results-count">
-
               <div class="count-icon">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M8 6h13"></path>
-                  <path d="M8 12h13"></path>
-                  <path d="M8 18h13"></path>
-                  <path d="M3 6h.01"></path>
-                  <path d="M3 12h.01"></path>
-                  <path d="M3 18h.01"></path>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="14" height="5" rx="2"></rect>
+                  <rect x="7" y="11" width="14" height="5" rx="2"></rect>
+                  <path d="M5 19h8"></path>
                 </svg>
-
               </div>
-
               <div>
-
-                <strong id="resultCount">
-                  0 jobs found
-                </strong>
-
-                <span>
-                  Matching your search criteria
-                </span>
-
+                <strong id="resultCount">0 jobs found</strong>
+                <span>Matching your search criteria</span>
               </div>
-
             </div>
 
-
-            <div
-              class="results-summary"
-              id="resultsSummary"
-            >
+            <div class="results-summary" id="resultsSummary">
               Matching opportunities from your selected sources.
             </div>
-
           </div>
 
-
-          <!-- =================================
-               SEARCH SUMMARY
-          ================================== -->
-
+          <!-- SEARCH SUMMARY -->
           <div class="search-summary">
-
-            <div class="summary-label">
-              Your search
-            </div>
-
-            <div
-              class="summary-title"
-              id="summaryTitle"
-            >
-              Frontend Developer
-            </div>
-
-
-            <div
-              class="filter-tags"
-              id="filterTags"
-            ></div>
-
+            <div class="summary-label">Your search</div>
+            <div class="summary-title" id="summaryTitle">Frontend Developer</div>
+            <div class="filter-tags" id="filterTags"></div>
           </div>
 
-
-          <!-- =================================
-               PAYMENT / QUANTITY
-          ================================== -->
-
+          <!-- PAYMENT / QUANTITY -->
           <div class="purchase-section">
-
             <div class="purchase-header">
-
-              <h3>
-                Choose how many jobs to apply to
-              </h3>
-
+              <h3>Choose how many jobs to apply to</h3>
               <p>
                 You can apply to up to
                 <strong id="maximumJobsText">0</strong>
                 matching jobs.
               </p>
-
             </div>
 
-
             <div class="purchase-layout">
-
               <div>
-
                 <div class="quantity-control">
-
                   <button
                     type="button"
                     class="quantity-button"
@@ -2622,18 +1789,10 @@
                     −
                   </button>
 
-
-                  <div
-                    class="quantity-display"
-                    id="quantityDisplay"
-                  >
-                    1,000 jobs
-
-                    <span>
-                      selected
-                    </span>
+                  <div class="quantity-display" id="quantityDisplay">
+                    100 jobs
+                    <span>selected</span>
                   </div>
-
 
                   <button
                     type="button"
@@ -2643,250 +1802,105 @@
                   >
                     +
                   </button>
-
                 </div>
-
 
                 <div class="purchase-note">
-                  ₦10,000 covers up to 1,000 jobs. Additional
-                  1,000-job batches cost another ₦10,000.
+                  ₦1,000 covers up to 100 jobs. Each additional
+                  100-job batch costs another ₦1,000.
                 </div>
-
               </div>
-
 
               <div class="purchase-price">
-
-                <div class="purchase-price-label">
-                  Amount to pay
-                </div>
-
-                <div
-                  class="purchase-price-value"
-                  id="purchasePrice"
-                >
-                  ₦5,000
-                </div>
-
+                <div class="purchase-price-label">Amount to pay</div>
+                <div class="purchase-price-value" id="purchasePrice">₦1,000</div>
               </div>
-
             </div>
-
           </div>
 
-
-          <!-- =================================
-               PAYMENT STATUS
-          ================================== -->
-
-          <div
-            class="payment-status"
-            id="paymentStatus"
-          >
+          <!-- PAYMENT STATUS -->
+          <div class="payment-status" id="paymentStatus">
             Opening secure checkout...
           </div>
 
-
-          <!-- =================================
-               APPLY
-          ================================== -->
-
+          <!-- APPLY -->
           <div class="results-footer">
-
             <div class="apply-message">
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"></path>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
                 <path d="M12 16v-4"></path>
                 <path d="M12 8h.01"></path>
               </svg>
-
               <div>
-
-                <strong>
-                  Ready to apply?
-                </strong>
-
+                <strong>Ready to apply?</strong>
                 <span>
                   Pay securely first. Your selected jobs will then be
                   applied for using your uploaded resume.
                 </span>
-
               </div>
-
             </div>
 
-
-            <button
-              type="button"
-              class="apply-all-btn"
-              id="applyAllButton"
-            >
-
-              <span id="applyButtonText">
-                Pay ₦5,000 & Apply
-              </span>
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M22 2 11 13"></path>
-                <path d="m22 2-7 20-4-9-9-4Z"></path>
+            <button type="button" class="apply-all-btn" id="applyAllButton">
+              <span id="applyButtonText">Pay ₦1,000 &amp; Apply</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
               </svg>
-
             </button>
-
           </div>
 
         </div>
-
       </div>
-
     </section>
 
   </main>
 
-
   <!-- =========================================
        SUCCESS MODAL
   ========================================== -->
-
-  <div
-    class="modal-overlay"
-    id="successModal"
-  >
-
+  <div class="modal-overlay" id="successModal">
     <div class="modal">
-
       <div class="modal-icon">
-
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 6 9 17l-5-5"></path>
         </svg>
-
       </div>
-
-
-      <h2>
-        Payment Successful
-      </h2>
-
-
-      <p id="modalMessage">
-        Your payment was successful.
-      </p>
-
-
-      <button
-        type="button"
-        class="modal-close"
-        id="modalClose"
-      >
-        Done
-      </button>
-
+      <h2>Payment Successful</h2>
+      <p id="modalMessage">Your payment was successful.</p>
+      <button type="button" class="modal-close" id="modalClose">Done</button>
     </div>
-
   </div>
-
 
   <!-- =========================================
        FOOTER
   ========================================== -->
-
   <footer>
-
     <div class="footer-inner">
-
-      <span>
-        © 2026 Applikart. All rights reserved.
-      </span>
-
-      <span>
-        Search once. Apply to more.
-      </span>
-
+      <span>© 2026 Applikart. All rights reserved.</span>
+      <span>Search once. Apply to more.</span>
     </div>
-
   </footer>
-
 
   <!-- =========================================
        JAVASCRIPT
   ========================================== -->
-
   <script>
-
-
-    /* =========================================================
-       PAYMENT CONFIGURATION
-    =========================================================
-
-       TEST MODE IS ACTIVE BY DEFAULT.
-
-       When your backend is ready and you want to go live,
-       change:
-
-           PAYMENT_MODE = "test"
-
-       to:
-
-           PAYMENT_MODE = "live"
-
-       IMPORTANT:
-       Only PUBLIC keys belong in this frontend.
-
-       Never put your Flutterwave SECRET KEY in this file.
-    ========================================================= */
-
     const PAYMENT_MODE = "live";
 
-
     const FLUTTERWAVE_PUBLIC_KEY = {
-
-      test:
-        "FLWPUBK_TEST-c3adb57392cdc89f81cd6b12959f7141-X",
-
-      live:
-        "FLWPUBK-766caaef810d70163be3a8d8e5bb2c87-X"
-
+      test: "FLWPUBK_TEST-c3adb57392cdc89f81cd6b12959f7141-X",
+      live: "FLWPUBK-766caaef810d70163be3a8d8e5bb2c87-X"
     }[PAYMENT_MODE];
 
-
     /* =========================================================
-       PRICING
+       PRICING: ₦1,000 PER 100 JOBS
     ========================================================= */
-
-    const JOBS_PER_BATCH = 1000;
-
-    const PRICE_PER_BATCH = 10000;
-
+    const JOBS_PER_BATCH = 100;
+    const PRICE_PER_BATCH = 1000;
 
     /* =========================================================
        JOB TITLE DATA
     ========================================================= */
-
     const jobs = [
-      // Technology & Software
       { title: "Software Engineer", count: 118420 },
       { title: "Software Developer", count: 105740 },
       { title: "Senior Software Engineer", count: 92480 },
@@ -2951,8 +1965,6 @@
       { title: "Business Intelligence Analyst", count: 67480 },
       { title: "BI Developer", count: 61240 },
       { title: "Research Scientist", count: 60780 },
-
-      // Product & Project Management
       { title: "Product Manager", count: 86240 },
       { title: "Senior Product Manager", count: 68420 },
       { title: "Associate Product Manager", count: 64180 },
@@ -2969,8 +1981,6 @@
       { title: "Operations Project Manager", count: 62840 },
       { title: "Technical Project Manager", count: 65180 },
       { title: "Product Operations Manager", count: 60740 },
-
-      // Design & Creative
       { title: "Graphic Designer", count: 82340 },
       { title: "Senior Graphic Designer", count: 67480 },
       { title: "UI Designer", count: 64120 },
@@ -2980,7 +1990,6 @@
       { title: "Visual Designer", count: 63240 },
       { title: "Interaction Designer", count: 60720 },
       { title: "Brand Designer", count: 61840 },
-      { title: "Product Designer", count: 73260 },
       { title: "Web Designer", count: 78420 },
       { title: "Motion Designer", count: 62480 },
       { title: "Motion Graphics Designer", count: 61340 },
@@ -2994,8 +2003,6 @@
       { title: "Photographer", count: 71840 },
       { title: "3D Artist", count: 60420 },
       { title: "3D Designer", count: 61180 },
-
-      // Marketing
       { title: "Marketing Specialist", count: 84620 },
       { title: "Marketing Manager", count: 92480 },
       { title: "Marketing Coordinator", count: 71840 },
@@ -3021,8 +2028,6 @@
       { title: "Public Relations Manager", count: 63240 },
       { title: "Communications Specialist", count: 72180 },
       { title: "Communications Manager", count: 61480 },
-
-      // Writing & Content
       { title: "Content Writer", count: 75260 },
       { title: "Technical Writer", count: 61380 },
       { title: "Copywriter", count: 68420 },
@@ -3037,8 +2042,6 @@
       { title: "Technical Content Writer", count: 60840 },
       { title: "Grant Writer", count: 60420 },
       { title: "Proposal Writer", count: 61780 },
-
-      // Sales
       { title: "Sales Representative", count: 121640 },
       { title: "Sales Associate", count: 98740 },
       { title: "Sales Executive", count: 91820 },
@@ -3058,8 +2061,6 @@
       { title: "Sales Operations Manager", count: 62480 },
       { title: "Sales Development Representative", count: 69240 },
       { title: "Telemarketer", count: 61780 },
-
-      // Customer Service
       { title: "Customer Service Representative", count: 114820 },
       { title: "Customer Support Specialist", count: 114820 },
       { title: "Customer Support Agent", count: 97860 },
@@ -3074,8 +2075,6 @@
       { title: "Technical Support Representative", count: 69240 },
       { title: "Client Services Representative", count: 71840 },
       { title: "Client Success Manager", count: 64180 },
-
-      // Administrative & Virtual Work
       { title: "Virtual Assistant", count: 86420 },
       { title: "Executive Assistant", count: 79240 },
       { title: "Administrative Assistant", count: 80350 },
@@ -3092,8 +2091,6 @@
       { title: "Scheduling Coordinator", count: 62480 },
       { title: "Records Specialist", count: 60840 },
       { title: "Document Specialist", count: 61420 },
-
-      // Finance & Accounting
       { title: "Accountant", count: 96740 },
       { title: "Senior Accountant", count: 72480 },
       { title: "Junior Accountant", count: 68420 },
@@ -3116,8 +2113,6 @@
       { title: "Tax Accountant", count: 61840 },
       { title: "Auditor", count: 68240 },
       { title: "Internal Auditor", count: 62480 },
-
-      // Human Resources & Recruiting
       { title: "Human Resources Specialist", count: 70480 },
       { title: "Human Resources Manager", count: 74620 },
       { title: "HR Coordinator", count: 68240 },
@@ -3133,8 +2128,6 @@
       { title: "Training Coordinator", count: 61780 },
       { title: "Learning and Development Specialist", count: 60420 },
       { title: "Compensation Analyst", count: 60280 },
-
-      // Operations & Management
       { title: "Operations Manager", count: 66740 },
       { title: "Operations Coordinator", count: 72480 },
       { title: "Operations Specialist", count: 69420 },
@@ -3150,8 +2143,6 @@
       { title: "Operations Director", count: 60780 },
       { title: "Process Improvement Specialist", count: 61240 },
       { title: "Process Analyst", count: 62180 },
-
-      // Supply Chain & Logistics
       { title: "Supply Chain Analyst", count: 64820 },
       { title: "Supply Chain Manager", count: 68240 },
       { title: "Supply Chain Specialist", count: 62480 },
@@ -3169,8 +2160,6 @@
       { title: "Warehouse Supervisor", count: 71840 },
       { title: "Distribution Manager", count: 60480 },
       { title: "Supply Chain Coordinator", count: 61240 },
-
-      // Healthcare
       { title: "Registered Nurse", count: 118640 },
       { title: "Nurse Practitioner", count: 82420 },
       { title: "Licensed Practical Nurse", count: 74680 },
@@ -3189,8 +2178,6 @@
       { title: "Occupational Therapist", count: 61280 },
       { title: "Care Coordinator", count: 64820 },
       { title: "Patient Care Coordinator", count: 63480 },
-
-      // Education
       { title: "Teacher", count: 112480 },
       { title: "Elementary School Teacher", count: 82460 },
       { title: "High School Teacher", count: 78640 },
@@ -3206,8 +2193,6 @@
       { title: "Instructional Designer", count: 64280 },
       { title: "Curriculum Developer", count: 60480 },
       { title: "Education Coordinator", count: 61240 },
-
-      // Engineering
       { title: "Mechanical Engineer", count: 82460 },
       { title: "Electrical Engineer", count: 79820 },
       { title: "Civil Engineer", count: 84640 },
@@ -3223,8 +2208,6 @@
       { title: "Aerospace Engineer", count: 60480 },
       { title: "Engineering Manager", count: 64820 },
       { title: "Engineering Technician", count: 71840 },
-
-      // Legal
       { title: "Attorney", count: 68420 },
       { title: "Lawyer", count: 74680 },
       { title: "Associate Attorney", count: 62480 },
@@ -3237,8 +2220,6 @@
       { title: "Compliance Manager", count: 60480 },
       { title: "Contract Specialist", count: 61840 },
       { title: "Contract Manager", count: 60780 },
-
-      // Real Estate
       { title: "Real Estate Agent", count: 92840 },
       { title: "Real Estate Broker", count: 67420 },
       { title: "Property Manager", count: 74820 },
@@ -3246,8 +2227,6 @@
       { title: "Leasing Consultant", count: 68240 },
       { title: "Real Estate Analyst", count: 61420 },
       { title: "Real Estate Manager", count: 60840 },
-
-      // Hospitality & Retail
       { title: "Hotel Manager", count: 68420 },
       { title: "Front Desk Agent", count: 82460 },
       { title: "Hotel Receptionist", count: 74820 },
@@ -3265,8 +2244,6 @@
       { title: "Store Associate", count: 93420 },
       { title: "Cashier", count: 108240 },
       { title: "Merchandiser", count: 68420 },
-
-      // Media & Communications
       { title: "Journalist", count: 67480 },
       { title: "Reporter", count: 62840 },
       { title: "News Editor", count: 61420 },
@@ -3278,8 +2255,6 @@
       { title: "Communications Manager", count: 61480 },
       { title: "Media Planner", count: 60840 },
       { title: "Media Buyer", count: 62140 },
-
-      // Insurance
       { title: "Insurance Agent", count: 82460 },
       { title: "Insurance Sales Agent", count: 74820 },
       { title: "Insurance Underwriter", count: 68240 },
@@ -3287,8 +2262,6 @@
       { title: "Claims Specialist", count: 67420 },
       { title: "Insurance Analyst", count: 61480 },
       { title: "Insurance Coordinator", count: 60840 },
-
-      // Banking & Financial Services
       { title: "Bank Teller", count: 84620 },
       { title: "Personal Banker", count: 78420 },
       { title: "Relationship Manager", count: 72480 },
@@ -3301,8 +2274,6 @@
       { title: "Investment Manager", count: 60780 },
       { title: "Wealth Manager", count: 60480 },
       { title: "Financial Advisor", count: 82460 },
-
-      // Science & Research
       { title: "Research Analyst", count: 71840 },
       { title: "Research Associate", count: 68240 },
       { title: "Research Assistant", count: 74820 },
@@ -3312,8 +2283,6 @@
       { title: "Laboratory Manager", count: 60840 },
       { title: "Clinical Research Associate", count: 62480 },
       { title: "Clinical Research Coordinator", count: 61840 },
-
-      // Other Common Roles
       { title: "Security Officer", count: 94620 },
       { title: "Security Guard", count: 112840 },
       { title: "Driver", count: 108420 },
@@ -3339,2813 +2308,745 @@
 
     /* =========================================================
        NIGERIAN LOCATION DATA
-    =========================================================
-
-       Add another location here and the dropdown will
-       automatically update.
-
-       factor:
-       Simulated location coverage/availability factor.
-       It is intentionally used as a gentle adjustment,
-       not as a direct percentage of jobs.
     ========================================================= */
-
     const locations = [
-
-      {
-        value: "all",
-        name: "Any location",
-        factor: 1.00
-      },
-
-      {
-        value: "abia",
-        name: "Abia",
-        factor: 0.72
-      },
-
-      {
-        value: "adamawa",
-        name: "Adamawa",
-        factor: 0.60
-      },
-
-      {
-        value: "akwa-ibom",
-        name: "Akwa Ibom",
-        factor: 0.76
-      },
-
-      {
-        value: "anambra",
-        name: "Anambra",
-        factor: 0.79
-      },
-
-      {
-        value: "bauchi",
-        name: "Bauchi",
-        factor: 0.63
-      },
-
-      {
-        value: "bayelsa",
-        name: "Bayelsa",
-        factor: 0.65
-      },
-
-      {
-        value: "benue",
-        name: "Benue",
-        factor: 0.66
-      },
-
-      {
-        value: "borno",
-        name: "Borno",
-        factor: 0.55
-      },
-
-      {
-        value: "cross-river",
-        name: "Cross River",
-        factor: 0.67
-      },
-
-      {
-        value: "delta",
-        name: "Delta",
-        factor: 0.78
-      },
-
-      {
-        value: "ebonyi",
-        name: "Ebonyi",
-        factor: 0.64
-      },
-
-      {
-        value: "edo",
-        name: "Edo",
-        factor: 0.75
-      },
-
-      {
-        value: "ekiti",
-        name: "Ekiti",
-        factor: 0.64
-      },
-
-      {
-        value: "enugu",
-        name: "Enugu",
-        factor: 0.79
-      },
-
-      {
-        value: "gombe",
-        name: "Gombe",
-        factor: 0.58
-      },
-
-      {
-        value: "imo",
-        name: "Imo",
-        factor: 0.76
-      },
-
-      {
-        value: "jigawa",
-        name: "Jigawa",
-        factor: 0.57
-      },
-
-      {
-        value: "kaduna",
-        name: "Kaduna",
-        factor: 0.82
-      },
-
-      {
-        value: "kano",
-        name: "Kano",
-        factor: 0.80
-      },
-
-      {
-        value: "katsina",
-        name: "Katsina",
-        factor: 0.59
-      },
-
-      {
-        value: "kebbi",
-        name: "Kebbi",
-        factor: 0.56
-      },
-
-      {
-        value: "kogi",
-        name: "Kogi",
-        factor: 0.65
-      },
-
-      {
-        value: "kwara",
-        name: "Kwara",
-        factor: 0.70
-      },
-
-      {
-        value: "lagos",
-        name: "Lagos",
-        factor: 0.96
-      },
-
-      {
-        value: "nasarawa",
-        name: "Nasarawa",
-        factor: 0.68
-      },
-
-      {
-        value: "niger",
-        name: "Niger",
-        factor: 0.61
-      },
-
-      {
-        value: "ogun",
-        name: "Ogun",
-        factor: 0.83
-      },
-
-      {
-        value: "ondo",
-        name: "Ondo",
-        factor: 0.70
-      },
-
-      {
-        value: "osun",
-        name: "Osun",
-        factor: 0.69
-      },
-
-      {
-        value: "oyo",
-        name: "Oyo",
-        factor: 0.82
-      },
-
-      {
-        value: "plateau",
-        name: "Plateau",
-        factor: 0.67
-      },
-
-      {
-        value: "rivers",
-        name: "Rivers",
-        factor: 0.88
-      },
-
-      {
-        value: "sokoto",
-        name: "Sokoto",
-        factor: 0.57
-      },
-
-      {
-        value: "taraba",
-        name: "Taraba",
-        factor: 0.56
-      },
-
-      {
-        value: "yobe",
-        name: "Yobe",
-        factor: 0.54
-      },
-
-      {
-        value: "zamfara",
-        name: "Zamfara",
-        factor: 0.55
-      },
-
-      {
-        value: "fct",
-        name: "Federal Capital Territory (FCT)",
-        factor: 0.92
-      }
-
+      { value: "all", name: "Any location", factor: 1.00 },
+      { value: "abia", name: "Abia", factor: 0.72 },
+      { value: "adamawa", name: "Adamawa", factor: 0.60 },
+      { value: "akwa-ibom", name: "Akwa Ibom", factor: 0.76 },
+      { value: "anambra", name: "Anambra", factor: 0.79 },
+      { value: "bauchi", name: "Bauchi", factor: 0.63 },
+      { value: "bayelsa", name: "Bayelsa", factor: 0.65 },
+      { value: "benue", name: "Benue", factor: 0.66 },
+      { value: "borno", name: "Borno", factor: 0.55 },
+      { value: "cross-river", name: "Cross River", factor: 0.67 },
+      { value: "delta", name: "Delta", factor: 0.78 },
+      { value: "ebonyi", name: "Ebonyi", factor: 0.64 },
+      { value: "edo", name: "Edo", factor: 0.75 },
+      { value: "ekiti", name: "Ekiti", factor: 0.64 },
+      { value: "enugu", name: "Enugu", factor: 0.79 },
+      { value: "gombe", name: "Gombe", factor: 0.58 },
+      { value: "imo", name: "Imo", factor: 0.76 },
+      { value: "jigawa", name: "Jigawa", factor: 0.57 },
+      { value: "kaduna", name: "Kaduna", factor: 0.82 },
+      { value: "kano", name: "Kano", factor: 0.80 },
+      { value: "katsina", name: "Katsina", factor: 0.59 },
+      { value: "kebbi", name: "Kebbi", factor: 0.56 },
+      { value: "kogi", name: "Kogi", factor: 0.65 },
+      { value: "kwara", name: "Kwara", factor: 0.70 },
+      { value: "lagos", name: "Lagos", factor: 0.96 },
+      { value: "nasarawa", name: "Nasarawa", factor: 0.68 },
+      { value: "niger", name: "Niger", factor: 0.61 },
+      { value: "ogun", name: "Ogun", factor: 0.83 },
+      { value: "ondo", name: "Ondo", factor: 0.70 },
+      { value: "osun", name: "Osun", factor: 0.69 },
+      { value: "oyo", name: "Oyo", factor: 0.82 },
+      { value: "plateau", name: "Plateau", factor: 0.67 },
+      { value: "rivers", name: "Rivers", factor: 0.88 },
+      { value: "sokoto", name: "Sokoto", factor: 0.57 },
+      { value: "taraba", name: "Taraba", factor: 0.56 },
+      { value: "yobe", name: "Yobe", factor: 0.54 },
+      { value: "zamfara", name: "Zamfara", factor: 0.55 },
+      { value: "fct", name: "Federal Capital Territory (FCT)", factor: 0.92 }
     ];
 
-
     /* =========================================================
-       JOB TYPE DATA
+       JOB TYPE, EXPERIENCE & ARRANGEMENT DATA
     ========================================================= */
-
     const jobTypes = [
-
-      {
-        value: "all",
-        name: "Any job type",
-        factor: 1.00
-      },
-
-      {
-        value: "full-time",
-        name: "Full-time",
-        factor: 0.96
-      },
-
-      {
-        value: "part-time",
-        name: "Part-time",
-        factor: 0.91
-      },
-
-      {
-        value: "contract",
-        name: "Contract",
-        factor: 0.89
-      },
-
-      {
-        value: "internship",
-        name: "Internship",
-        factor: 0.86
-      }
-
+      { value: "all", name: "Any job type", factor: 1.00 },
+      { value: "full-time", name: "Full-time", factor: 0.96 },
+      { value: "part-time", name: "Part-time", factor: 0.91 },
+      { value: "contract", name: "Contract", factor: 0.89 },
+      { value: "internship", name: "Internship", factor: 0.86 }
     ];
-
-
-    /* =========================================================
-       EXPERIENCE DATA
-    ========================================================= */
 
     const experienceLevels = [
-
-      {
-        value: "all",
-        name: "Any experience",
-        factor: 1.00
-      },
-
-      {
-        value: "entry",
-        name: "Entry level",
-        factor: 0.94
-      },
-
-      {
-        value: "mid",
-        name: "Mid level",
-        factor: 0.91
-      },
-
-      {
-        value: "senior",
-        name: "Senior level",
-        factor: 0.88
-      }
-
+      { value: "all", name: "Any experience", factor: 1.00 },
+      { value: "entry", name: "Entry level", factor: 0.94 },
+      { value: "mid", name: "Mid level", factor: 0.91 },
+      { value: "senior", name: "Senior level", factor: 0.88 }
     ];
-
-
-    /* =========================================================
-       WORK ARRANGEMENT DATA
-    ========================================================= */
 
     const arrangements = [
-
-      {
-        value: "all",
-        name: "Any arrangement",
-        factor: 1.00
-      },
-
-      {
-        value: "remote",
-        name: "Remote",
-        factor: 0.94
-      },
-
-      {
-        value: "hybrid",
-        name: "Hybrid",
-        factor: 0.90
-      },
-
-      {
-        value: "onsite",
-        name: "On-site",
-        factor: 0.87
-      }
-
+      { value: "all", name: "Any arrangement", factor: 1.00 },
+      { value: "remote", name: "Remote", factor: 0.94 },
+      { value: "hybrid", name: "Hybrid", factor: 0.90 },
+      { value: "onsite", name: "On-site", factor: 0.87 }
     ];
-
 
     /* =========================================================
-       JOB SOURCE DATA
+       EXPANDED JOB SOURCE DATA
     ========================================================= */
-
     const sources = [
-
-      {
-        value: "linkedin",
-        name: "LinkedIn",
-        factor: 0.94
-      },
-
-      {
-        value: "indeed",
-        name: "Indeed",
-        factor: 0.92
-      },
-
-      {
-        value: "glassdoor",
-        name: "Glassdoor",
-        factor: 0.90
-      },
-
-      {
-        value: "ziprecruiter",
-        name: "ZipRecruiter",
-        factor: 0.88
-      },
-
-      {
-        value: "monster",
-        name: "Monster",
-        factor: 0.86
-      },
-
-      {
-        value: "simplyhired",
-        name: "SimplyHired",
-        factor: 0.84
-      }
-
+      { value: "linkedin", name: "LinkedIn", factor: 0.94 },
+      { value: "indeed", name: "Indeed", factor: 0.92 },
+      { value: "glassdoor", name: "Glassdoor", factor: 0.90 },
+      { value: "ziprecruiter", name: "ZipRecruiter", factor: 0.88 },
+      { value: "monster", name: "Monster", factor: 0.86 },
+      { value: "simplyhired", name: "SimplyHired", factor: 0.84 },
+      { value: "jobberman", name: "Jobberman", factor: 0.91 },
+      { value: "myjobmag", name: "MyJobMag", factor: 0.87 },
+      { value: "ngcareers", name: "NGCareers", factor: 0.85 },
+      { value: "wellfound", name: "Wellfound", factor: 0.83 },
+      { value: "remoteok", name: "Remote OK", factor: 0.82 },
+      { value: "weworkremotely", name: "We Work Remotely", factor: 0.81 }
     ];
-
 
     /* =========================================================
        DOM ELEMENTS
     ========================================================= */
+    const searchForm = document.getElementById("jobSearchForm");
+    const resumeInput = document.getElementById("resume");
+    const uploadBox = document.getElementById("uploadBox");
+    const selectedFile = document.getElementById("selectedFile");
+    const fileName = document.getElementById("fileName");
+    const resultsSection = document.getElementById("resultsSection");
+    const resultsLoading = document.getElementById("resultsLoading");
+    const resultsContent = document.getElementById("resultsContent");
+    const resultCount = document.getElementById("resultCount");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const applyAllButton = document.getElementById("applyAllButton");
+    const applyButtonText = document.getElementById("applyButtonText");
+    const successModal = document.getElementById("successModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalMessage = document.getElementById("modalMessage");
+    const searchButton = document.getElementById("searchButton");
+    const searchButtonText = document.getElementById("searchButtonText");
+    const locationSelect = document.getElementById("location");
+    const jobTypeSelect = document.getElementById("jobType");
+    const experienceSelect = document.getElementById("experience");
+    const arrangementSelect = document.getElementById("arrangement");
+    const maximumJobsText = document.getElementById("maximumJobsText");
+    const quantityDisplay = document.getElementById("quantityDisplay");
+    const purchasePrice = document.getElementById("purchasePrice");
+    const decreaseJobsButton = document.getElementById("decreaseJobsButton");
+    const increaseJobsButton = document.getElementById("increaseJobsButton");
+    const paymentStatus = document.getElementById("paymentStatus");
 
-    const searchForm =
-      document.getElementById("jobSearchForm");
+    const jobDropdown = document.getElementById("jobDropdown");
+    const jobDropdownButton = document.getElementById("jobDropdownButton");
+    const jobSearchInput = document.getElementById("jobSearchInput");
+    const jobOptions = document.getElementById("jobOptions");
+    const selectedJobText = document.getElementById("selectedJobText");
+    const selectedJobHint = document.getElementById("selectedJobHint");
 
-    const resumeInput =
-      document.getElementById("resume");
+    const sourceDropdown = document.getElementById("sourceDropdown");
+    const sourceDropdownButton = document.getElementById("sourceDropdownButton");
+    const sourceOptions = document.getElementById("sourceOptions");
+    const sourceButtonText = document.getElementById("sourceButtonText");
+    const sourceSelectionInfo = document.getElementById("sourceSelectionInfo");
 
-    const uploadBox =
-      document.getElementById("uploadBox");
-
-    const selectedFile =
-      document.getElementById("selectedFile");
-
-    const fileName =
-      document.getElementById("fileName");
-
-    const resultsSection =
-      document.getElementById("resultsSection");
-
-    const resultsLoading =
-      document.getElementById("resultsLoading");
-
-    const resultsContent =
-      document.getElementById("resultsContent");
-
-    const resultCount =
-      document.getElementById("resultCount");
-
-    const resultsSummary =
-      document.getElementById("resultsSummary");
-
-    const applyAllButton =
-      document.getElementById("applyAllButton");
-
-    const applyButtonText =
-      document.getElementById("applyButtonText");
-
-    const successModal =
-      document.getElementById("successModal");
-
-    const modalClose =
-      document.getElementById("modalClose");
-
-    const modalMessage =
-      document.getElementById("modalMessage");
-
-    const searchButton =
-      document.getElementById("searchButton");
-
-    const searchButtonText =
-      document.getElementById("searchButtonText");
-
-    const locationSelect =
-      document.getElementById("location");
-
-    const jobTypeSelect =
-      document.getElementById("jobType");
-
-    const experienceSelect =
-      document.getElementById("experience");
-
-    const arrangementSelect =
-      document.getElementById("arrangement");
-
-    const maximumJobsText =
-      document.getElementById("maximumJobsText");
-
-    const quantityDisplay =
-      document.getElementById("quantityDisplay");
-
-    const purchasePrice =
-      document.getElementById("purchasePrice");
-
-    const decreaseJobsButton =
-      document.getElementById("decreaseJobsButton");
-
-    const increaseJobsButton =
-      document.getElementById("increaseJobsButton");
-
-    const paymentStatus =
-      document.getElementById("paymentStatus");
-
-
-    /* =========================================================
-       JOB DROPDOWN ELEMENTS
-    ========================================================= */
-
-    const jobDropdown =
-      document.getElementById("jobDropdown");
-
-    const jobDropdownButton =
-      document.getElementById("jobDropdownButton");
-
-    const jobSearchInput =
-      document.getElementById("jobSearchInput");
-
-    const jobOptions =
-      document.getElementById("jobOptions");
-
-    const selectedJobText =
-      document.getElementById("selectedJobText");
-
-    const selectedJobHint =
-      document.getElementById("selectedJobHint");
-
-
-    /* =========================================================
-       SOURCE DROPDOWN ELEMENTS
-    ========================================================= */
-
-    const sourceDropdown =
-      document.getElementById("sourceDropdown");
-
-    const sourceDropdownButton =
-      document.getElementById("sourceDropdownButton");
-
-    const sourceOptions =
-      document.getElementById("sourceOptions");
-
-    const sourceButtonText =
-      document.getElementById("sourceButtonText");
-
-    const sourceSelectionInfo =
-      document.getElementById("sourceSelectionInfo");
-
-
-    /* =========================================================
-       RESULT ELEMENTS
-    ========================================================= */
-
-    const summaryTitle =
-      document.getElementById("summaryTitle");
-
-    const filterTags =
-      document.getElementById("filterTags");
-
+    const summaryTitle = document.getElementById("summaryTitle");
+    const filterTags = document.getElementById("filterTags");
 
     /* =========================================================
        CURRENT STATE
     ========================================================= */
-
     let selectedJob = null;
-
-    let selectedSourceValues =
-      sources.map(
-        source => source.value
-      );
-
+    let selectedSourceValues = sources.map(source => source.value);
     let currentResultCount = 0;
-
     let selectedJobQuantity = 0;
-
     let isSearching = false;
-
     let paymentInProgress = false;
 
-
     /* =========================================================
-       FORMAT NUMBER
+       HELPERS
     ========================================================= */
-
     function formatNumber(number) {
-
       return Number(number).toLocaleString("en-US");
-
     }
-
-
-    /* =========================================================
-       FORMAT CURRENCY
-    ========================================================= */
 
     function formatCurrency(amount) {
-
       return `₦${formatNumber(amount)}`;
-
     }
-
-
-    /* =========================================================
-       CALCULATE PRICE
-    ========================================================= */
 
     function calculatePrice(jobQuantity) {
-
-      if (jobQuantity <= 0) {
-        return 0;
-      }
-
-      return (
-        Math.ceil(
-          jobQuantity /
-          JOBS_PER_BATCH
-        ) *
-        PRICE_PER_BATCH
-      );
-
+      if (jobQuantity <= 0) return 0;
+      return Math.ceil(jobQuantity / JOBS_PER_BATCH) * PRICE_PER_BATCH;
     }
 
+    function getMaximumPurchaseQuantity(foundJobs) {
+      return Math.max(0, foundJobs);
+    }
+
+    function getInitialPurchaseQuantity(foundJobs) {
+      if (foundJobs <= 0) return 0;
+      return Math.min(foundJobs, JOBS_PER_BATCH);
+    }
+
+    function findByValue(array, value) {
+      return array.find(item => item.value === value);
+    }
+
+    function formatLocation(value) {
+      const item = findByValue(locations, value);
+      return item ? item.name : value;
+    }
+
+    function formatJobType(value) {
+      const item = findByValue(jobTypes, value);
+      return item ? item.name : value;
+    }
+
+    function formatExperience(value) {
+      const item = findByValue(experienceLevels, value);
+      return item ? item.name : value;
+    }
+
+    function formatArrangement(value) {
+      const item = findByValue(arrangements, value);
+      return item ? item.name : value;
+    }
+
+    function getSource(value) {
+      return sources.find(source => source.value === value);
+    }
 
     /* =========================================================
-       GET MAXIMUM PURCHASE QUANTITY
+       RENDER SELECTS & DROPDOWNS
     ========================================================= */
-
-    function getMaximumPurchaseQuantity(
-      foundJobs
-    ) {
-
-      return Math.max(
-        0,
-        foundJobs
-      );
-
-    }
-
-
-    /* =========================================================
-       GET INITIAL PURCHASE QUANTITY
-    ========================================================= */
-
-    function getInitialPurchaseQuantity(
-      foundJobs
-    ) {
-
-      if (foundJobs <= 0) {
-        return 0;
-      }
-
-      return Math.min(
-        foundJobs,
-        JOBS_PER_BATCH
-      );
-
-    }
-
-
-    /* =========================================================
-       FIND DATA OBJECT
-    ========================================================= */
-
-    function findByValue(
-      array,
-      value
-    ) {
-
-      return array.find(
-        item =>
-          item.value === value
-      );
-
-    }
-
-
-    /* =========================================================
-       FORMAT LABELS
-    ========================================================= */
-
-    function formatLocation(
-      value
-    ) {
-
-      const item =
-        findByValue(
-          locations,
-          value
-        );
-
-      return item
-        ? item.name
-        : value;
-
-    }
-
-
-    function formatJobType(
-      value
-    ) {
-
-      const item =
-        findByValue(
-          jobTypes,
-          value
-        );
-
-      return item
-        ? item.name
-        : value;
-
-    }
-
-
-    function formatExperience(
-      value
-    ) {
-
-      const item =
-        findByValue(
-          experienceLevels,
-          value
-        );
-
-      return item
-        ? item.name
-        : value;
-
-    }
-
-
-    function formatArrangement(
-      value
-    ) {
-
-      const item =
-        findByValue(
-          arrangements,
-          value
-        );
-
-      return item
-        ? item.name
-        : value;
-
-    }
-
-
-    /* =========================================================
-       RENDER STANDARD SELECT OPTIONS
-    ========================================================= */
-
-    function renderSelectOptions(
-      selectElement,
-      items
-    ) {
-
+    function renderSelectOptions(selectElement, items) {
       selectElement.innerHTML = "";
-
-      items.forEach(
-        function(item) {
-
-          const option =
-            document.createElement(
-              "option"
-            );
-
-          option.value =
-            item.value;
-
-          option.textContent =
-            item.name;
-
-          selectElement.appendChild(
-            option
-          );
-
-        }
-      );
-
+      items.forEach(function(item) {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.name;
+        selectElement.appendChild(option);
+      });
     }
-
-
-    /* =========================================================
-       RENDER ALL FILTER SELECTS
-    ========================================================= */
 
     function renderFilterSelects() {
-
-      renderSelectOptions(
-        locationSelect,
-        locations
-      );
-
-      renderSelectOptions(
-        jobTypeSelect,
-        jobTypes
-      );
-
-      renderSelectOptions(
-        experienceSelect,
-        experienceLevels
-      );
-
-      renderSelectOptions(
-        arrangementSelect,
-        arrangements
-      );
-
+      renderSelectOptions(locationSelect, locations);
+      renderSelectOptions(jobTypeSelect, jobTypes);
+      renderSelectOptions(experienceSelect, experienceLevels);
+      renderSelectOptions(arrangementSelect, arrangements);
     }
-
-
-    /* =========================================================
-       GET SOURCE BY VALUE
-    ========================================================= */
-
-    function getSource(
-      value
-    ) {
-
-      return sources.find(
-        source =>
-          source.value === value
-      );
-
-    }
-
-
-    /* =========================================================
-       SOURCE DISPLAY
-    ========================================================= */
 
     function updateSourceDisplay() {
+      const allSelected = selectedSourceValues.length === sources.length;
 
-      const allSelected =
-        selectedSourceValues.length ===
-        sources.length;
-
-
-      if (
-        allSelected ||
-        selectedSourceValues.length === 0
-      ) {
-
-        sourceButtonText.textContent =
-          "All job sources";
-
-        sourceButtonText.style.color =
-          "#667085";
-
-        sourceSelectionInfo.textContent =
-          "All sources selected";
-
+      if (allSelected || selectedSourceValues.length === 0) {
+        sourceButtonText.textContent = "All job sources";
+        sourceButtonText.style.color = "#76718a";
+        sourceSelectionInfo.textContent = `All ${sources.length} sources selected`;
         return;
-
       }
 
+      const selectedNames = selectedSourceValues.map(value => {
+        const source = getSource(value);
+        return source ? source.name : value;
+      });
 
-      const selectedNames =
-        selectedSourceValues.map(
-          value => {
-
-            const source =
-              getSource(value);
-
-            return source
-              ? source.name
-              : value;
-
-          }
-        );
-
-
-      if (
-        selectedNames.length === 1
-      ) {
-
-        sourceButtonText.textContent =
-          selectedNames[0];
-
-      } else {
-
-        sourceButtonText.textContent =
-          `${selectedNames.length} sources selected`;
-
-      }
-
-
-      sourceButtonText.style.color =
-        "#101828";
-
-
-      sourceSelectionInfo.textContent =
-        `${selectedNames.length} of ${sources.length} sources selected`;
-
+      sourceButtonText.textContent = selectedNames.length === 1
+        ? selectedNames[0]
+        : `${selectedNames.length} sources selected`;
+      sourceButtonText.style.color = "#14121d";
+      sourceSelectionInfo.textContent = `${selectedNames.length} of ${sources.length} sources selected`;
     }
-
-
-    /* =========================================================
-       RENDER SOURCE OPTIONS
-    ========================================================= */
 
     function renderSourceOptions() {
-
       sourceOptions.innerHTML = "";
 
+      const allLabel = document.createElement("label");
+      allLabel.className = "source-option";
 
-      const allLabel =
-        document.createElement(
-          "label"
-        );
+      const allCheckbox = document.createElement("input");
+      allCheckbox.type = "checkbox";
+      allCheckbox.checked = selectedSourceValues.length === sources.length;
 
-      allLabel.className =
-        "source-option";
+      const allText = document.createElement("span");
+      allText.className = "source-option-label";
+      allText.textContent = "All job sources";
 
+      allLabel.appendChild(allCheckbox);
+      allLabel.appendChild(allText);
+      sourceOptions.appendChild(allLabel);
 
-      const allCheckbox =
-        document.createElement(
-          "input"
-        );
+      allCheckbox.addEventListener("change", function() {
+        selectedSourceValues = this.checked ? sources.map(source => source.value) : [];
+        renderSourceOptions();
+        updateSourceDisplay();
+      });
 
-      allCheckbox.type =
-        "checkbox";
+      const divider = document.createElement("div");
+      divider.className = "source-divider";
+      sourceOptions.appendChild(divider);
 
-      allCheckbox.checked =
-        selectedSourceValues.length ===
-        sources.length;
+      sources.forEach(function(source) {
+        const label = document.createElement("label");
+        label.className = "source-option";
 
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = source.value;
+        checkbox.checked = selectedSourceValues.includes(source.value);
 
-      const allText =
-        document.createElement(
-          "span"
-        );
+        const text = document.createElement("span");
+        text.className = "source-option-label";
+        text.textContent = source.name;
 
-      allText.className =
-        "source-option-label";
+        label.appendChild(checkbox);
+        label.appendChild(text);
+        sourceOptions.appendChild(label);
 
-      allText.textContent =
-        "All job sources";
-
-
-      allLabel.appendChild(
-        allCheckbox
-      );
-
-      allLabel.appendChild(
-        allText
-      );
-
-      sourceOptions.appendChild(
-        allLabel
-      );
-
-
-      allCheckbox.addEventListener(
-        "change",
-        function () {
-
+        checkbox.addEventListener("change", function() {
           if (this.checked) {
-
-            selectedSourceValues =
-              sources.map(
-                source =>
-                  source.value
-              );
-
-          } else {
-
-            selectedSourceValues =
-              [];
-
-          }
-
-
-          renderSourceOptions();
-
-          updateSourceDisplay();
-
-        }
-      );
-
-
-      const divider =
-        document.createElement(
-          "div"
-        );
-
-      divider.className =
-        "source-divider";
-
-      sourceOptions.appendChild(
-        divider
-      );
-
-
-      sources.forEach(
-        function(source) {
-
-          const label =
-            document.createElement(
-              "label"
-            );
-
-          label.className =
-            "source-option";
-
-
-          const checkbox =
-            document.createElement(
-              "input"
-            );
-
-          checkbox.type =
-            "checkbox";
-
-          checkbox.value =
-            source.value;
-
-          checkbox.checked =
-            selectedSourceValues.includes(
-              source.value
-            );
-
-
-          const text =
-            document.createElement(
-              "span"
-            );
-
-          text.className =
-            "source-option-label";
-
-          text.textContent =
-            source.name;
-
-
-          label.appendChild(
-            checkbox
-          );
-
-          label.appendChild(
-            text
-          );
-
-          sourceOptions.appendChild(
-            label
-          );
-
-
-          checkbox.addEventListener(
-            "change",
-            function() {
-
-              if (this.checked) {
-
-                if (
-                  !selectedSourceValues.includes(
-                    source.value
-                  )
-                ) {
-
-                  selectedSourceValues.push(
-                    source.value
-                  );
-
-                }
-
-              } else {
-
-                selectedSourceValues =
-                  selectedSourceValues.filter(
-                    value =>
-                      value !==
-                      source.value
-                  );
-
-              }
-
-
-              renderSourceOptions();
-
-              updateSourceDisplay();
-
+            if (!selectedSourceValues.includes(source.value)) {
+              selectedSourceValues.push(source.value);
             }
-          );
-
-        }
-      );
-
+          } else {
+            selectedSourceValues = selectedSourceValues.filter(value => value !== source.value);
+          }
+          renderSourceOptions();
+          updateSourceDisplay();
+        });
+      });
     }
 
+    sourceDropdownButton.addEventListener("click", function() {
+      sourceDropdown.classList.toggle("open");
+    });
 
-    /* =========================================================
-       SOURCE DROPDOWN
-    ========================================================= */
-
-    sourceDropdownButton.addEventListener(
-      "click",
-      function() {
-
-        sourceDropdown.classList.toggle(
-          "open"
-        );
-
-      }
-    );
-
-
-    /* =========================================================
-       JOB OPTIONS
-    ========================================================= */
-
-    function renderJobOptions(
-      searchTerm = ""
-    ) {
-
-      const term =
-        searchTerm
-          .trim()
-          .toLowerCase();
-
-
-      const filteredJobs =
-        jobs.filter(
-          function(job) {
-
-            return job.title
-              .toLowerCase()
-              .includes(term);
-
-          }
-        );
-
+    function renderJobOptions(searchTerm = "") {
+      const term = searchTerm.trim().toLowerCase();
+      const filteredJobs = jobs.filter(job => job.title.toLowerCase().includes(term));
 
       jobOptions.innerHTML = "";
 
-
-      if (
-        !filteredJobs.length
-      ) {
-
+      if (!filteredJobs.length) {
         jobOptions.innerHTML = `
-
           <div class="no-job-options">
-
-            No matching job titles found.
-
-            <br>
-
-            Try another search.
-
+            No matching job titles found.<br>Try another search.
           </div>
-
         `;
-
         return;
-
       }
 
+      filteredJobs.forEach(function(job) {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "job-option";
 
-      filteredJobs.forEach(
-        function(job) {
+        const name = document.createElement("span");
+        name.className = "job-option-name";
+        name.textContent = job.title;
 
-          const option =
-            document.createElement(
-              "button"
-            );
-
-          option.type =
-            "button";
-
-          option.className =
-            "job-option";
-
-
-          const name =
-            document.createElement(
-              "span"
-            );
-
-          name.className =
-            "job-option-name";
-
-          name.textContent =
-            job.title;
-
-
-          option.appendChild(
-            name
-          );
-
-
-          option.addEventListener(
-            "click",
-            function() {
-
-              selectJob(job);
-
-            }
-          );
-
-
-          jobOptions.appendChild(
-            option
-          );
-
-        }
-      );
-
+        option.appendChild(name);
+        option.addEventListener("click", function() {
+          selectJob(job);
+        });
+        jobOptions.appendChild(option);
+      });
     }
 
-
-    /* =========================================================
-       SELECT JOB
-    ========================================================= */
-
-    function selectJob(
-      job
-    ) {
-
-      selectedJob =
-        job;
-
-
-      selectedJobText.textContent =
-        job.title;
-
-
-      selectedJobText.style.color =
-        "#101828";
-
-
-      jobDropdownButton.classList.add(
-        "selected"
-      );
-
-
-      selectedJobHint.classList.add(
-        "show"
-      );
-
-
-      selectedJobHint.textContent =
-        "Job title selected";
-
-
-      jobDropdown.classList.remove(
-        "open"
-      );
-
-
+    function selectJob(job) {
+      selectedJob = job;
+      selectedJobText.textContent = job.title;
+      selectedJobText.style.color = "#14121d";
+      jobDropdownButton.classList.add("selected");
+      selectedJobHint.classList.add("show");
+      selectedJobHint.textContent = "Job title selected";
+      jobDropdown.classList.remove("open");
       jobSearchInput.value = "";
-
-
       renderJobOptions();
-
     }
 
-
-    /* =========================================================
-       JOB DROPDOWN
-    ========================================================= */
-
-    jobDropdownButton.addEventListener(
-      "click",
-      function() {
-
-        const isOpen =
-          jobDropdown.classList.contains(
-            "open"
-          );
-
-
-        if (isOpen) {
-
-          jobDropdown.classList.remove(
-            "open"
-          );
-
-        } else {
-
-          jobDropdown.classList.add(
-            "open"
-          );
-
-          jobSearchInput.focus();
-
-          renderJobOptions();
-
-        }
-
+    jobDropdownButton.addEventListener("click", function() {
+      const isOpen = jobDropdown.classList.contains("open");
+      if (isOpen) {
+        jobDropdown.classList.remove("open");
+      } else {
+        jobDropdown.classList.add("open");
+        jobSearchInput.focus();
+        renderJobOptions();
       }
-    );
+    });
 
+    jobSearchInput.addEventListener("input", function() {
+      renderJobOptions(this.value);
+    });
 
-    jobSearchInput.addEventListener(
-      "input",
-      function() {
-
-        renderJobOptions(
-          this.value
-        );
-
+    document.addEventListener("click", function(event) {
+      if (!jobDropdown.contains(event.target)) {
+        jobDropdown.classList.remove("open");
       }
-    );
-
-
-    /* =========================================================
-       CLOSE DROPDOWNS OUTSIDE
-    ========================================================= */
-
-    document.addEventListener(
-      "click",
-      function(event) {
-
-        if (
-          !jobDropdown.contains(
-            event.target
-          )
-        ) {
-
-          jobDropdown.classList.remove(
-            "open"
-          );
-
-        }
-
-
-        if (
-          !sourceDropdown.contains(
-            event.target
-          )
-        ) {
-
-          sourceDropdown.classList.remove(
-            "open"
-          );
-
-        }
-
+      if (!sourceDropdown.contains(event.target)) {
+        sourceDropdown.classList.remove("open");
       }
-    );
-
-
-    /* =========================================================
-       INITIAL RENDER
-    ========================================================= */
+    });
 
     renderFilterSelects();
-
     renderJobOptions();
-
     renderSourceOptions();
-
     updateSourceDisplay();
 
+    /* =========================================================
+       RESUME UPLOAD & DRAG/DROP
+    ========================================================= */
+    resumeInput.addEventListener("change", function() {
+      const file = this.files[0];
+      if (!file) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("The resume must be smaller than 5MB.");
+        this.value = "";
+        return;
+      }
+
+      fileName.textContent = file.name;
+      selectedFile.style.display = "flex";
+      uploadBox.classList.add("has-file");
+    });
+
+    uploadBox.addEventListener("dragover", function(event) {
+      event.preventDefault();
+      uploadBox.classList.add("dragging");
+    });
+
+    uploadBox.addEventListener("dragleave", function() {
+      uploadBox.classList.remove("dragging");
+    });
+
+    uploadBox.addEventListener("drop", function(event) {
+      event.preventDefault();
+      uploadBox.classList.remove("dragging");
+
+      const files = event.dataTransfer.files;
+      if (!files.length) return;
+
+      const file = files[0];
+      const allowedTypes = [
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      ];
+      const extension = file.name.split(".").pop().toLowerCase();
+
+      if (!allowedTypes.includes(file.type) && !["pdf", "doc", "docx"].includes(extension)) {
+        alert("Please upload a PDF, DOC or DOCX file.");
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("The resume must be smaller than 5MB.");
+        return;
+      }
+
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
+      resumeInput.files = dataTransfer.files;
+
+      fileName.textContent = file.name;
+      selectedFile.style.display = "flex";
+      uploadBox.classList.add("has-file");
+    });
 
     /* =========================================================
-       RESUME UPLOAD
+       COUNT & TAGS
     ========================================================= */
-
-    resumeInput.addEventListener(
-      "change",
-      function() {
-
-        const file =
-          this.files[0];
-
-
-        if (!file) {
-          return;
-        }
-
-
-        const maxSize =
-          5 * 1024 * 1024;
-
-
-        if (
-          file.size >
-          maxSize
-        ) {
-
-          alert(
-            "The resume must be smaller than 5MB."
-          );
-
-          this.value = "";
-
-          return;
-
-        }
-
-
-        fileName.textContent =
-          file.name;
-
-
-        selectedFile.style.display =
-          "flex";
-
-
-        uploadBox.classList.add(
-          "has-file"
-        );
-
-      }
-    );
-
-
-    /* =========================================================
-       DRAG & DROP
-    ========================================================= */
-
-    uploadBox.addEventListener(
-      "dragover",
-      function(event) {
-
-        event.preventDefault();
-
-        uploadBox.classList.add(
-          "dragging"
-        );
-
-      }
-    );
-
-
-    uploadBox.addEventListener(
-      "dragleave",
-      function() {
-
-        uploadBox.classList.remove(
-          "dragging"
-        );
-
-      }
-    );
-
-
-    uploadBox.addEventListener(
-      "drop",
-      function(event) {
-
-        event.preventDefault();
-
-        uploadBox.classList.remove(
-          "dragging"
-        );
-
-
-        const files =
-          event.dataTransfer.files;
-
-
-        if (!files.length) {
-          return;
-        }
-
-
-        const file =
-          files[0];
-
-
-        const allowedTypes = [
-
-          "application/pdf",
-
-          "application/msword",
-
-          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-
-        ];
-
-
-        const extension =
-          file.name
-            .split(".")
-            .pop()
-            .toLowerCase();
-
-
-        if (
-          !allowedTypes.includes(
-            file.type
-          ) &&
-          !["pdf", "doc", "docx"].includes(
-            extension
-          )
-        ) {
-
-          alert(
-            "Please upload a PDF, DOC or DOCX file."
-          );
-
-          return;
-
-        }
-
-
-        if (
-          file.size >
-          5 * 1024 * 1024
-        ) {
-
-          alert(
-            "The resume must be smaller than 5MB."
-          );
-
-          return;
-
-        }
-
-
-        const dataTransfer =
-          new DataTransfer();
-
-
-        dataTransfer.items.add(
-          file
-        );
-
-
-        resumeInput.files =
-          dataTransfer.files;
-
-
-        fileName.textContent =
-          file.name;
-
-
-        selectedFile.style.display =
-          "flex";
-
-
-        uploadBox.classList.add(
-          "has-file"
-        );
-
-      }
-    );
-
-
-    /* =========================================================
-       GET ACTIVE FILTER FACTOR
-    ========================================================= */
-
-    function getFilterFactor(
-      filters
-    ) {
-
+    function getFilterFactor(filters) {
       const factors = [];
 
+      const location = findByValue(locations, filters.location);
+      const type = findByValue(jobTypes, filters.jobType);
+      const experience = findByValue(experienceLevels, filters.experience);
+      const arrangement = findByValue(arrangements, filters.arrangement);
 
-      const location =
-        findByValue(
-          locations,
-          filters.location
-        );
+      if (location && location.value !== "all") factors.push(location.factor);
+      if (type && type.value !== "all") factors.push(type.factor);
+      if (experience && experience.value !== "all") factors.push(experience.factor);
+      if (arrangement && arrangement.value !== "all") factors.push(arrangement.factor);
 
-      const type =
-        findByValue(
-          jobTypes,
-          filters.jobType
-        );
-
-      const experience =
-        findByValue(
-          experienceLevels,
-          filters.experience
-        );
-
-      const arrangement =
-        findByValue(
-          arrangements,
-          filters.arrangement
-        );
-
-
-      if (
-        location &&
-        location.value !== "all"
-      ) {
-
-        factors.push(
-          location.factor
-        );
-
-      }
-
-
-      if (
-        type &&
-        type.value !== "all"
-      ) {
-
-        factors.push(
-          type.factor
-        );
-
-      }
-
-
-      if (
-        experience &&
-        experience.value !== "all"
-      ) {
-
-        factors.push(
-          experience.factor
-        );
-
-      }
-
-
-      if (
-        arrangement &&
-        arrangement.value !== "all"
-      ) {
-
-        factors.push(
-          arrangement.factor
-        );
-
-      }
-
-
-      /* ---------------------------------------
-         SOURCES
-      --------------------------------------- */
-
-      if (
-        filters.sources.length > 0 &&
-        filters.sources.length < sources.length
-      ) {
-
-        const selectedSourceObjects =
-          filters.sources
-            .map(
-              value =>
-                getSource(value)
-            )
-            .filter(Boolean);
-
-
-        if (
-          selectedSourceObjects.length
-        ) {
-
-          const sourceFactor =
-            selectedSourceObjects.reduce(
-              function(
-                total,
-                source
-              ) {
-
-                return (
-                  total +
-                  source.factor
-                );
-
-              },
-              0
-            ) /
-            selectedSourceObjects.length;
-
-
-          factors.push(
-            sourceFactor
-          );
-
+      if (filters.sources.length > 0 && filters.sources.length < sources.length) {
+        const selectedSourceObjects = filters.sources.map(value => getSource(value)).filter(Boolean);
+        if (selectedSourceObjects.length) {
+          const sourceFactor = selectedSourceObjects.reduce((total, source) => total + source.factor, 0) / selectedSourceObjects.length;
+          factors.push(sourceFactor);
         }
-
       }
 
-
-      /*
-        If no filters are active,
-        keep the original count.
-      */
-
-      if (!factors.length) {
-        return 1;
-      }
-
-
-      /*
-        Average active factors instead of
-        multiplying all of them.
-
-        This prevents combinations from
-        collapsing to the artificial
-        60,001 minimum.
-      */
-
-      return (
-        factors.reduce(
-          function(
-            total,
-            factor
-          ) {
-
-            return total + factor;
-
-          },
-          0
-        ) /
-        factors.length
-      );
-
+      if (!factors.length) return 1;
+      return factors.reduce((total, factor) => total + factor, 0) / factors.length;
     }
 
-
-    /* =========================================================
-       CALCULATE SIMULATED JOB COUNT
-    =========================================================
-
-       The prototype starts from the job's
-       base count and applies the average
-       of the active filter factors.
-
-       No artificial 60,001 floor is used.
-
-       The result can never exceed the
-       selected job's base count.
-
-       Later, replace this entire function
-       with your backend/API response.
-    ========================================================= */
-
-    function calculateJobCount(
-      job,
-      filters
-    ) {
-
-      if (!job) {
-        return 0;
-      }
-
-
-      const factor =
-        getFilterFactor(
-          filters
-        );
-
-
-      let count =
-        Math.floor(
-          job.count *
-          factor
-        );
-
-
-      count =
-        Math.min(
-          count,
-          job.count
-        );
-
-
-      return Math.max(
-        0,
-        count
-      );
-
+    function calculateJobCount(job, filters) {
+      if (!job) return 0;
+      const factor = getFilterFactor(filters);
+      const count = Math.floor(job.count * factor);
+      return Math.max(0, Math.min(count, job.count));
     }
 
-
-    /* =========================================================
-       BUILD FILTER TAGS
-    ========================================================= */
-
-    function buildFilterTags(
-      filters
-    ) {
-
+    function buildFilterTags(filters) {
       filterTags.innerHTML = "";
 
-
       const filterItems = [
-
-        {
-          label: "Location",
-          value:
-            formatLocation(
-              filters.location
-            )
-        },
-
-        {
-          label: "Type",
-          value:
-            formatJobType(
-              filters.jobType
-            )
-        },
-
-        {
-          label: "Experience",
-          value:
-            formatExperience(
-              filters.experience
-            )
-        },
-
-        {
-          label: "Arrangement",
-          value:
-            formatArrangement(
-              filters.arrangement
-            )
-        }
-
+        { label: "Location", value: formatLocation(filters.location) },
+        { label: "Type", value: formatJobType(filters.jobType) },
+        { label: "Experience", value: formatExperience(filters.experience) },
+        { label: "Arrangement", value: formatArrangement(filters.arrangement) }
       ];
 
+      const allSourcesSelected = filters.sources.length === sources.length;
+      let sourceText = "All job sources";
 
-      const allSourcesSelected =
-        filters.sources.length ===
-        sources.length;
-
-
-      let sourceText =
-        "All job sources";
-
-
-      if (
-        !allSourcesSelected &&
-        filters.sources.length > 0
-      ) {
-
-        const selectedNames =
-          filters.sources.map(
-            function(value) {
-
-              const source =
-                getSource(value);
-
-              return source
-                ? source.name
-                : value;
-
-            }
-          );
-
-
-        sourceText =
-          selectedNames.join(
-            " + "
-          );
-
+      if (!allSourcesSelected && filters.sources.length > 0) {
+        const selectedNames = filters.sources.map(value => {
+          const source = getSource(value);
+          return source ? source.name : value;
+        });
+        sourceText = selectedNames.join(" + ");
       }
 
+      filterItems.push({ label: "Sources", value: sourceText, source: true });
 
-      filterItems.push({
-
-        label: "Sources",
-
-        value: sourceText,
-
-        source: true
-
+      filterItems.forEach(function(item) {
+        const tag = document.createElement("span");
+        tag.className = item.source ? "filter-tag source" : "filter-tag";
+        tag.textContent = `${item.label}: ${item.value}`;
+        filterTags.appendChild(tag);
       });
-
-
-      filterItems.forEach(
-        function(item) {
-
-          const tag =
-            document.createElement(
-              "span"
-            );
-
-
-          tag.className =
-            item.source
-              ? "filter-tag source"
-              : "filter-tag";
-
-
-          tag.textContent =
-            `${item.label}: ${item.value}`;
-
-
-          filterTags.appendChild(
-            tag
-          );
-
-        }
-      );
-
     }
 
-
-    /* =========================================================
-       SET SEARCH BUTTON LOADING
-    ========================================================= */
-
-    function setSearchLoading(
-      loading
-    ) {
-
-      isSearching =
-        loading;
-
-
-      searchButton.disabled =
-        loading;
-
-
-      const icon =
-        document.querySelector(
-          ".search-button-icon"
-        );
-
+    function setSearchLoading(loading) {
+      isSearching = loading;
+      searchButton.disabled = loading;
+      const icon = document.querySelector(".search-button-icon");
 
       if (loading) {
-
-        if (icon) {
-          icon.style.display = "none";
-        }
-
-
-        let spinner =
-          document.getElementById(
-            "searchButtonSpinner"
-          );
-
-
+        if (icon) icon.style.display = "none";
+        let spinner = document.getElementById("searchButtonSpinner");
         if (!spinner) {
-
-          spinner =
-            document.createElement(
-              "span"
-            );
-
-          spinner.className =
-            "button-spinner";
-
-          spinner.id =
-            "searchButtonSpinner";
-
-
-          searchButton.insertBefore(
-            spinner,
-            searchButtonText
-          );
-
+          spinner = document.createElement("span");
+          spinner.className = "button-spinner";
+          spinner.id = "searchButtonSpinner";
+          searchButton.insertBefore(spinner, searchButtonText);
         }
-
-
-        searchButtonText.textContent =
-          "Searching...";
-
+        searchButtonText.textContent = "Searching...";
       } else {
-
-        const spinner =
-          document.getElementById(
-            "searchButtonSpinner"
-          );
-
-
-        if (spinner) {
-          spinner.remove();
-        }
-
-
-        if (icon) {
-          icon.style.display = "";
-        }
-
-
-        searchButtonText.textContent =
-          "Search Jobs";
-
+        const spinner = document.getElementById("searchButtonSpinner");
+        if (spinner) spinner.remove();
+        if (icon) icon.style.display = "";
+        searchButtonText.textContent = "Search Jobs";
       }
-
     }
-
-
-    /* =========================================================
-       SHOW LOADING RESULTS
-    ========================================================= */
 
     function showLoadingResults() {
+      resultsSection.classList.add("show");
+      resultsLoading.classList.add("show");
+      resultsContent.classList.remove("show");
 
-      resultsSection.classList.add(
-        "show"
-      );
-
-
-      resultsLoading.classList.add(
-        "show"
-      );
-
-
-      resultsContent.classList.remove(
-        "show"
-      );
-
-
-      setTimeout(
-        function() {
-
-          resultsSection.scrollIntoView({
-
-            behavior: "smooth",
-
-            block: "start"
-
-          });
-
-        },
-        50
-      );
-
+      setTimeout(function() {
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
     }
-
-
-    /* =========================================================
-       UPDATE PURCHASE CONTROLS
-    ========================================================= */
 
     function updatePurchaseControls() {
+      const maximum = getMaximumPurchaseQuantity(currentResultCount);
 
-      const maximum =
-        getMaximumPurchaseQuantity(
-          currentResultCount
-        );
-
-
-      if (
-        selectedJobQuantity <= 0 &&
-        maximum > 0
-      ) {
-
-        selectedJobQuantity =
-          getInitialPurchaseQuantity(
-            maximum
-          );
-
+      if (selectedJobQuantity <= 0 && maximum > 0) {
+        selectedJobQuantity = getInitialPurchaseQuantity(maximum);
       }
 
-
-      if (
-        selectedJobQuantity >
-        maximum
-      ) {
-
-        selectedJobQuantity =
-          maximum;
-
+      if (selectedJobQuantity > maximum) {
+        selectedJobQuantity = maximum;
       }
 
-
-      if (
-        selectedJobQuantity <= 0
-      ) {
-
-        quantityDisplay.textContent =
-          "No jobs available";
-
-        purchasePrice.textContent =
-          formatCurrency(0);
-
-        applyButtonText.textContent =
-          "No Jobs Available";
-
-        decreaseJobsButton.disabled =
-          true;
-
-        increaseJobsButton.disabled =
-          true;
-
-        applyAllButton.disabled =
-          true;
-
-        maximumJobsText.textContent =
-          "0";
-
+      if (selectedJobQuantity <= 0) {
+        quantityDisplay.textContent = "No jobs available";
+        purchasePrice.textContent = formatCurrency(0);
+        applyButtonText.textContent = "No Jobs Available";
+        decreaseJobsButton.disabled = true;
+        increaseJobsButton.disabled = true;
+        applyAllButton.disabled = true;
+        maximumJobsText.textContent = "0";
         return;
-
       }
 
+      quantityDisplay.innerHTML = `${formatNumber(selectedJobQuantity)} jobs<span>selected</span>`;
+      maximumJobsText.textContent = formatNumber(maximum);
 
-      quantityDisplay.innerHTML =
-        `${formatNumber(
-          selectedJobQuantity
-        )} jobs
+      const totalAmount = calculatePrice(selectedJobQuantity);
+      purchasePrice.textContent = formatCurrency(totalAmount);
+      applyButtonText.textContent = `Pay ${formatCurrency(totalAmount)} & Apply`;
 
-        <span>
-          selected
-        </span>`;
-
-
-      maximumJobsText.textContent =
-        formatNumber(
-          maximum
-        );
-
-
-      purchasePrice.textContent =
-        formatCurrency(
-          calculatePrice(
-            selectedJobQuantity
-          )
-        );
-
-
-      applyButtonText.textContent =
-        `Pay ${formatCurrency(
-          calculatePrice(
-            selectedJobQuantity
-          )
-        )} & Apply`;
-
-
-      /*
-        Decrease:
-
-        If the selected quantity is above
-        1,000, decrease by 1,000.
-
-        If the total result is below 1,000,
-        the user can only select that
-        smaller quantity.
-      */
-
-      const minimumQuantity =
-        maximum < JOBS_PER_BATCH
-          ? maximum
-          : JOBS_PER_BATCH;
-
-
-      decreaseJobsButton.disabled =
-        selectedJobQuantity <=
-        minimumQuantity;
-
-
-      /*
-        Increase by 1,000, but never exceed
-        the actual number of jobs found.
-      */
-
-      increaseJobsButton.disabled =
-        selectedJobQuantity >=
-        maximum;
-
-
-      applyAllButton.disabled =
-        paymentInProgress;
-
+      const minimumQuantity = maximum < JOBS_PER_BATCH ? maximum : JOBS_PER_BATCH;
+      decreaseJobsButton.disabled = selectedJobQuantity <= minimumQuantity;
+      increaseJobsButton.disabled = selectedJobQuantity >= maximum;
+      applyAllButton.disabled = paymentInProgress;
     }
 
+    decreaseJobsButton.addEventListener("click", function() {
+      if (selectedJobQuantity <= 0) return;
 
-    /* =========================================================
-       QUANTITY BUTTONS
-    ========================================================= */
-
-    decreaseJobsButton.addEventListener(
-      "click",
-      function() {
-
-        if (
-          selectedJobQuantity <= 0
-        ) {
-          return;
-        }
-
-
-        const maximum =
-          currentResultCount;
-
-
-        if (
-          maximum < JOBS_PER_BATCH
-        ) {
-
-          /*
-            If fewer than 1,000 jobs were
-            found, the user can select all
-            available jobs but cannot reduce
-            below that amount.
-          */
-
-          selectedJobQuantity =
-            maximum;
-
-        } else {
-
-          selectedJobQuantity =
-            Math.max(
-              JOBS_PER_BATCH,
-              selectedJobQuantity -
-              JOBS_PER_BATCH
-            );
-
-        }
-
-
-        updatePurchaseControls();
-
-      }
-    );
-
-
-    increaseJobsButton.addEventListener(
-      "click",
-      function() {
-
-        if (
-          selectedJobQuantity >=
-          currentResultCount
-        ) {
-          return;
-        }
-
-
-        selectedJobQuantity =
-          Math.min(
-            currentResultCount,
-            selectedJobQuantity +
-            JOBS_PER_BATCH
-          );
-
-
-        updatePurchaseControls();
-
-      }
-    );
-
-
-    /* =========================================================
-       SHOW FINAL RESULTS
-    ========================================================= */
-
-    function showResults(
-      filters
-    ) {
-
-      const count =
-        calculateJobCount(
-          selectedJob,
-          filters
-        );
-
-
-      currentResultCount =
-        count;
-
-
-      selectedJobQuantity =
-        getInitialPurchaseQuantity(
-          count
-        );
-
-
-      resultCount.textContent =
-        `${formatNumber(
-          count
-        )} ${
-          count === 1
-            ? "job"
-            : "jobs"
-        } found`;
-
-
-      const allSourcesSelected =
-        filters.sources.length ===
-        sources.length;
-
-
-      if (
-        allSourcesSelected
-      ) {
-
-        resultsSummary.textContent =
-          "Matching opportunities across all selected job sources.";
-
+      if (currentResultCount < JOBS_PER_BATCH) {
+        selectedJobQuantity = currentResultCount;
       } else {
-
-        const names =
-          filters.sources.map(
-            function(value) {
-
-              const source =
-                getSource(value);
-
-              return source
-                ? source.name
-                : value;
-
-            }
-          );
-
-
-        resultsSummary.textContent =
-          `Matching opportunities from ${names.join(", ")}.`;
-
+        selectedJobQuantity = Math.max(JOBS_PER_BATCH, selectedJobQuantity - JOBS_PER_BATCH);
       }
-
-
-      summaryTitle.textContent =
-        selectedJob.title;
-
-
-      buildFilterTags(
-        filters
-      );
-
 
       updatePurchaseControls();
+    });
 
+    increaseJobsButton.addEventListener("click", function() {
+      if (selectedJobQuantity >= currentResultCount) return;
 
-      paymentStatus.classList.remove(
-        "show"
-      );
+      selectedJobQuantity = Math.min(currentResultCount, selectedJobQuantity + JOBS_PER_BATCH);
+      updatePurchaseControls();
+    });
 
+    function showResults(filters) {
+      const count = calculateJobCount(selectedJob, filters);
+      currentResultCount = count;
+      selectedJobQuantity = getInitialPurchaseQuantity(count);
 
-      resultsLoading.classList.remove(
-        "show"
-      );
+      resultCount.textContent = `${formatNumber(count)} ${count === 1 ? "job" : "jobs"} found`;
 
-
-      resultsContent.classList.add(
-        "show"
-      );
-
-
-      setTimeout(
-        function() {
-
-          resultsSection.scrollIntoView({
-
-            behavior: "smooth",
-
-            block: "start"
-
-          });
-
-        },
-        80
-      );
-
-    }
-
-
-    /* =========================================================
-       SEARCH
-    ========================================================= */
-
-    searchForm.addEventListener(
-      "submit",
-      function(event) {
-
-        event.preventDefault();
-
-
-        if (isSearching) {
-          return;
-        }
-
-
-        if (
-          !resumeInput.files.length
-        ) {
-
-          alert(
-            "Please upload your resume before searching."
-          );
-
-          return;
-
-        }
-
-
-        if (!selectedJob) {
-
-          alert(
-            "Please select a job title from the available list."
-          );
-
-
-          jobDropdown.classList.add(
-            "open"
-          );
-
-
-          jobSearchInput.focus();
-
-
-          return;
-
-        }
-
-
-        if (
-          selectedSourceValues.length === 0
-        ) {
-
-          selectedSourceValues =
-            sources.map(
-              source =>
-                source.value
-            );
-
-
-          renderSourceOptions();
-
-          updateSourceDisplay();
-
-        }
-
-
-        const filters = {
-
-          location:
-            locationSelect.value,
-
-          jobType:
-            jobTypeSelect.value,
-
-          experience:
-            experienceSelect.value,
-
-          arrangement:
-            arrangementSelect.value,
-
-          sources:
-            [...selectedSourceValues]
-
-        };
-
-
-        setSearchLoading(
-          true
-        );
-
-
-        showLoadingResults();
-
-
-        setTimeout(
-          function() {
-
-            showResults(
-              filters
-            );
-
-
-            setSearchLoading(
-              false
-            );
-
-          },
-          1200
-        );
-
+      const allSourcesSelected = filters.sources.length === sources.length;
+      if (allSourcesSelected) {
+        resultsSummary.textContent = "Matching opportunities across all selected job sources.";
+      } else {
+        const names = filters.sources.map(value => {
+          const source = getSource(value);
+          return source ? source.name : value;
+        });
+        resultsSummary.textContent = `Matching opportunities from ${names.join(", ")}.`;
       }
-    );
 
+      summaryTitle.textContent = selectedJob.title;
+      buildFilterTags(filters);
+      updatePurchaseControls();
 
-    /* =========================================================
-       GENERATE TRANSACTION REFERENCE
-    ========================================================= */
+      paymentStatus.classList.remove("show");
+      resultsLoading.classList.remove("show");
+      resultsContent.classList.add("show");
 
-    function generateTransactionReference() {
-
-      return (
-        "Applikart-" +
-        Date.now() +
-        "-" +
-        Math.random()
-          .toString(36)
-          .substring(2, 10)
-      );
-
+      setTimeout(function() {
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
     }
 
+    searchForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (isSearching) return;
+
+      if (!resumeInput.files.length) {
+        alert("Please upload your resume before searching.");
+        return;
+      }
+
+      if (!selectedJob) {
+        alert("Please select a job title from the available list.");
+        jobDropdown.classList.add("open");
+        jobSearchInput.focus();
+        return;
+      }
+
+      if (selectedSourceValues.length === 0) {
+        selectedSourceValues = sources.map(source => source.value);
+        renderSourceOptions();
+        updateSourceDisplay();
+      }
+
+      const filters = {
+        location: locationSelect.value,
+        jobType: jobTypeSelect.value,
+        experience: experienceSelect.value,
+        arrangement: arrangementSelect.value,
+        sources: [...selectedSourceValues]
+      };
+
+      setSearchLoading(true);
+      showLoadingResults();
+
+      setTimeout(function() {
+        showResults(filters);
+        setSearchLoading(false);
+      }, 1200);
+    });
 
     /* =========================================================
-       OPEN FLUTTERWAVE CHECKOUT
+       FLUTTERWAVE CHECKOUT
     ========================================================= */
+    function generateTransactionReference() {
+      return "Applikart-" + Date.now() + "-" + Math.random().toString(36).substring(2, 10);
+    }
 
     function openFlutterwaveCheckout() {
-
-      if (
-        paymentInProgress
-      ) {
-        return;
-      }
-
-
-      if (
-        currentResultCount <= 0 ||
-        selectedJobQuantity <= 0
-      ) {
-
-        return;
-
-      }
-
-
-      const amount =
-        calculatePrice(
-          selectedJobQuantity
-        );
-
-
-      const transactionReference =
-        generateTransactionReference();
-
-
-      paymentInProgress =
-        true;
-
-
-      applyAllButton.disabled =
-        true;
-
-
-      paymentStatus.textContent =
-        "Opening secure checkout...";
-
-
-      paymentStatus.classList.add(
-        "show"
-      );
-
-
-      /*
-        NOTE:
-
-        For a real production implementation,
-        customer details and the transaction
-        reference should be created/managed
-        by your backend.
-
-        For this static prototype, we use
-        placeholder customer information.
-      */
-
-      const checkout =
-        FlutterwaveCheckout({
-
-          public_key:
-            FLUTTERWAVE_PUBLIC_KEY,
-
-          tx_ref:
-            transactionReference,
-
-          amount:
-            amount,
-
-          currency:
-            "NGN",
-
-          payment_options:
-            "card,banktransfer,ussd",
-
-          customer: {
-
-            email:
-              "customer@example.com",
-
-            name:
-              "Applikart Customer",
-
-            phone_number:
-              "08000000000"
-
-          },
-
-          meta: {
-
-            job_title:
-              selectedJob
-                ? selectedJob.title
-                : "",
-
-            jobs_found:
-              currentResultCount,
-
-            jobs_selected:
-              selectedJobQuantity,
-
-            amount:
-              amount
-
-          },
-
-          customizations: {
-
-            title:
-              "Applikart",
-
-            description:
-              `Apply to ${formatNumber(
-                selectedJobQuantity
-              )} jobs`,
-
-            logo:
-              ""
-
-          },
-
-          callback:
-            function(payment) {
-
-              console.log(
-                "Flutterwave payment callback:",
-                payment
-              );
-
-
-              /*
-                Flutterwave's callback reports
-                the payment status.
-
-                For the prototype we show the
-                success modal here.
-
-                PRODUCTION:
-                Send payment.transaction_id
-                and payment.tx_ref to your
-                backend and verify the payment
-                server-side before submitting
-                applications.
-              */
-
-              if (
-                payment &&
-                payment.status ===
-                "completed"
-              ) {
-
-                paymentStatus.textContent =
-                  "Payment successful. Preparing your applications...";
-
-
-                modalMessage.textContent =
-                  `Your payment of ${
-                    formatCurrency(
-                      amount
-                    )
-                  } was successful. Your application for ${
-                    formatNumber(
-                      selectedJobQuantity
-                    )
-                  } ${
-                    selectedJob.title
-                  } ${
-                    selectedJobQuantity === 1
-                      ? "job"
-                      : "jobs"
-                  } has been sent.`;
-
-                successModal.classList.add(
-                  "show"
-                );
-
-
-                /*
-                  Keep this transaction data
-                  available for your future
-                  backend integration.
-                */
-
-                console.log(
-                  "Transaction reference:",
-                  payment.tx_ref
-                );
-
-                console.log(
-                  "Flutterwave transaction ID:",
-                  payment.transaction_id
-                );
-
-
-                /*
-                  Example future API call:
-
-                  fetch("/api/payments/verify", {
-                    method: "POST",
-                    headers: {
-                      "Content-Type":
-                        "application/json"
-                    },
-                    body: JSON.stringify({
-                      tx_ref:
-                        payment.tx_ref,
-
-                      transaction_id:
-                        payment.transaction_id,
-
-                      jobs:
-                        selectedJobQuantity
-                    })
-                  });
-                */
-
-
-                paymentInProgress =
-                  false;
-
-
-                applyAllButton.disabled =
-                  false;
-
-
-                if (
-                  checkout &&
-                  typeof checkout.close ===
-                  "function"
-                ) {
-
-                  checkout.close();
-
-                }
-
-              }
-
-            },
-
-
-          onclose:
-            function() {
-
-              paymentInProgress =
-                false;
-
-
-              applyAllButton.disabled =
-                false;
-
-
-              /*
-                Only hide the payment status
-                if the success modal isn't
-                currently being displayed.
-              */
-
-              if (
-                !successModal.classList.contains(
-                  "show"
-                )
-              ) {
-
-                paymentStatus.classList.remove(
-                  "show"
-                );
-
-              }
-
+      if (paymentInProgress || currentResultCount <= 0 || selectedJobQuantity <= 0) return;
+
+      const amount = calculatePrice(selectedJobQuantity);
+      const transactionReference = generateTransactionReference();
+
+      paymentInProgress = true;
+      applyAllButton.disabled = true;
+      paymentStatus.textContent = "Opening secure checkout...";
+      paymentStatus.classList.add("show");
+
+      const checkout = FlutterwaveCheckout({
+        public_key: FLUTTERWAVE_PUBLIC_KEY,
+        tx_ref: transactionReference,
+        amount: amount,
+        currency: "NGN",
+        payment_options: "card,banktransfer,ussd",
+        customer: {
+          email: "customer@example.com",
+          name: "Applikart Customer",
+          phone_number: "08000000000"
+        },
+        meta: {
+          job_title: selectedJob ? selectedJob.title : "",
+          jobs_found: currentResultCount,
+          jobs_selected: selectedJobQuantity,
+          amount: amount
+        },
+        customizations: {
+          title: "Applikart",
+          description: `Apply to ${formatNumber(selectedJobQuantity)} jobs`,
+          logo: ""
+        },
+        callback: function(payment) {
+          if (payment && payment.status === "completed") {
+            paymentStatus.textContent = "Payment successful. Preparing your applications...";
+            modalMessage.textContent =
+              `Your payment of ${formatCurrency(amount)} was successful. Your application for ${formatNumber(selectedJobQuantity)} ${selectedJob.title} ${selectedJobQuantity === 1 ? "job" : "jobs"} has been sent.`;
+            successModal.classList.add("show");
+
+            paymentInProgress = false;
+            applyAllButton.disabled = false;
+
+            if (checkout && typeof checkout.close === "function") {
+              checkout.close();
             }
+          }
+        },
+        onclose: function() {
+          paymentInProgress = false;
+          applyAllButton.disabled = false;
 
-        });
-
+          if (!successModal.classList.contains("show")) {
+            paymentStatus.classList.remove("show");
+          }
+        }
+      });
     }
 
+    applyAllButton.addEventListener("click", function() {
+      if (currentResultCount <= 0 || selectedJobQuantity <= 0 || paymentInProgress) return;
+      openFlutterwaveCheckout();
+    });
 
-    /* =========================================================
-       APPLY / PAY BUTTON
-    ========================================================= */
+    modalClose.addEventListener("click", function() {
+      successModal.classList.remove("show");
+      paymentStatus.classList.remove("show");
+    });
 
-    applyAllButton.addEventListener(
-      "click",
-      function() {
-
-        if (
-          currentResultCount <= 0 ||
-          selectedJobQuantity <= 0 ||
-          paymentInProgress
-        ) {
-
-          return;
-
-        }
-
-
-        openFlutterwaveCheckout();
-
+    successModal.addEventListener("click", function(event) {
+      if (event.target === successModal) {
+        successModal.classList.remove("show");
+        paymentStatus.classList.remove("show");
       }
-    );
-
-
-    /* =========================================================
-       CLOSE SUCCESS MODAL
-    ========================================================= */
-
-    modalClose.addEventListener(
-      "click",
-      function() {
-
-        successModal.classList.remove(
-          "show"
-        );
-
-
-        paymentStatus.classList.remove(
-          "show"
-        );
-
-      }
-    );
-
-
-    /* =========================================================
-       CLOSE MODAL OUTSIDE
-    ========================================================= */
-
-    successModal.addEventListener(
-      "click",
-      function(event) {
-
-        if (
-          event.target ===
-          successModal
-        ) {
-
-          successModal.classList.remove(
-            "show"
-          );
-
-          paymentStatus.classList.remove(
-            "show"
-          );
-
-        }
-
-      }
-    );
-
-
+    });
   </script>
 
 </body>
